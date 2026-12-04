@@ -169,7 +169,7 @@ a{color:var(--acc)}
     <h2>Cooking your cartoon…</h2>
     <ul class="steps" id="steps"></ul>
     <div id="workErr"></div>
-    <div class="row"><button class="btn alt small hidden" id="workBack" type="button">Back</button></div>
+    <div class="row"><button class="btn small hidden" id="workRetry" type="button">Try again</button><button class="btn alt small hidden" id="workBack" type="button">Back</button></div>
   </div>
 </section>
 
@@ -296,6 +296,7 @@ async function checkKey(){
     const ids=(j.models||[]).map(m=>m.name.replace(/^models\//,''));
     const scr=ids.filter(i=>/gemini/.test(i)&&/flash/.test(i)&&!/(tts|image|live|audio|embed|computer|robotics|transcribe|thinking)/.test(i)).sort((a,b)=>rank(b)-rank(a));
     const tts=ids.filter(i=>/tts/.test(i)).sort((a,b)=>(rank(b)-(/pro/.test(b)?5:0))-(rank(a)-(/pro/.test(a)?5:0)));
+    store.set('kissa.mScriptAll',JSON.stringify(scr.slice(0,6)));store.set('kissa.mTtsAll',JSON.stringify(tts.slice(0,4)));
     fillModelSelect($('#mScript'),scr,scr[0]||models().script);
     fillModelSelect($('#mTts'),tts,tts[0]||models().tts);
     $('#keyStatus').innerHTML='<span class="ok">Key works.</span> Best models picked.';
@@ -321,10 +322,34 @@ function friendly(e,what){
   if(e instanceof UserError)return e.message;
   const m=String(e.message||e);
   if(e.status===429)return /day|PerDay|RPD/i.test(m)?`Google's free daily limit for ${what} is used up on this key. Switch to Babble voices, or try again after midnight Pacific time.`:`Google is rate-limiting ${what} right now. Wait a minute and try again.`;
+  if(TRANSIENT(e))return `Google's AI servers are overloaded right now. That's on Google's side, not yours. Kissa retried and tried backup models. Tap Try again in a minute; your recording is still loaded.`;
   if(/API key not valid|API_KEY_INVALID/i.test(m))return 'That API key was rejected. Check it in Settings.';
   if(e.status===403)return 'This key is not allowed to use that model (region or permissions). Try another model in Settings.';
   if(e.status===404)return `The model in Settings was not found. Open Settings and press "Check key and pick models".`;
   return `${what[0].toUpperCase()+what.slice(1)} failed: ${m}`;
+}
+const TRANSIENT=e=>[500,502,503,504].includes(e.status)||(e.status===429&&!/day|PerDay|RPD/i.test(e.message||''))||/high demand|overloaded|UNAVAILABLE/i.test(e.message||'');
+function modelChain(kind){
+  let all=[];try{all=JSON.parse(store.get(kind==='script'?'kissa.mScriptAll':'kissa.mTtsAll')||'[]');}catch(e){}
+  const dflt=kind==='script'?['gemini-flash-latest','gemini-flash-lite-latest','gemini-3.5-flash','gemini-3.1-flash-lite']:['gemini-3.8-flash-tts','gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts'];
+  return [...new Set([models()[kind],...all,...dflt].filter(Boolean))].slice(0,5);
+}
+/* retry busy errors (3 tries with waits), then fall back to the next model */
+async function tryModels(kind,call,onWait){
+  const chain=modelChain(kind),waits=[3000,8000];let last;
+  for(let mi=0;mi<chain.length;mi++){
+    for(let a=0;a<3;a++){
+      try{return await call(chain[mi]);}
+      catch(e){
+        last=e;if(e instanceof UserError)throw e;
+        if(e.status===404||(e.status===400&&/not found|not supported|unknown model|is not available/i.test(e.message||'')))break;
+        if(!TRANSIENT(e))throw e;
+        if(a<2){for(let t=waits[a]/1000;t>0;t--){onWait&&onWait(`Google is busy, retrying in ${t} s (try ${a+2} of 3)`);await sleep(1000);}}
+      }
+    }
+    if(mi<chain.length-1)onWait&&onWait('Google is busy, switching to a backup model');
+  }
+  throw last;
 }
 const toB64=buf=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(new Blob([buf]));});
 function fromB64(s){const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
@@ -477,7 +502,7 @@ function scrubLocal(sc){
   sc.lines.forEach((l,i)=>{const a=l.caption,b=l.say;l.caption=a.replace(re,'$1yaar');l.say=b.replace(re,'$1yaar');if(a!==l.caption||b!==l.say)sc.flagged.push(i);});
   return sc;
 }
-async function makeScript(src){
+async function makeScript(src,onWait){
   const ppl=+radio('ppl'),secs=+radio('len'),vibe=radio('vibe');
   let part,uploaded=null;
   if(src.transcript){
@@ -490,7 +515,8 @@ async function makeScript(src){
     else{uploaded=await uploadFile(wav);part={fileData:{mimeType:'audio/wav',fileUri:uploaded.uri}};}
   }
   let j;
-  try{j=await api(`/v1beta/models/${models().script}:generateContent`,{contents:[{role:'user',parts:[part,{text:scriptPrompt(ppl,secs,vibe,!!src.transcript)}]}],generationConfig:{responseMimeType:'application/json',responseSchema:SCHEMA,temperature:0.9}});}
+  const body={contents:[{role:'user',parts:[part,{text:scriptPrompt(ppl,secs,vibe,!!src.transcript)}]}],generationConfig:{responseMimeType:'application/json',responseSchema:SCHEMA,temperature:0.9}};
+  try{j=await tryModels('script',m=>api(`/v1beta/models/${m}:generateContent`,body),onWait);}
   finally{if(uploaded)api('/v1beta/'+uploaded.name,null,'DELETE').catch(()=>{});}
   const c=j?.candidates?.[0];
   if(!c||/SAFETY|PROHIBITED|BLOCK/.test(c.finishReason||'')||j?.promptFeedback?.blockReason)throw new UserError("Google's safety filter blocked this clip. Try a different part of the conversation.");
@@ -520,18 +546,18 @@ async function bytesToBuffer(u8,mime){
   for(let i=0;i<n;i++)ch[i]=dv.getInt16(i*2,true)/32768;
   return buf;
 }
-async function ttsChunk(ls,cast){
-  const sp=[...new Set(ls.map(l=>l.speaker))],nm=s=>cast[s].name,m=models().tts;
+async function ttsChunk(ls,cast,m){
+  const sp=[...new Set(ls.map(l=>l.speaker))],nm=s=>cast[s].name;
   const body={model:m,input:[{type:'user_input',content:ls.map(l=>({type:'text',text:l.say,annotations:[sp.length>1?{type:'speech_metadata',speaker:nm(l.speaker),style:l.style}:{type:'speech_metadata',style:l.style}]}))}],
     response_format:{type:'audio'},generation_config:{speech_config:sp.length>1?{speakers:sp.map(s=>({speaker:nm(s),voice:cast[s].voice}))}:[{voice:cast[sp[0]].voice}]}};
   let j,first;
   try{j=await api('/v1beta/interactions',body);}
   catch(e){
-    if(e.status===429||e instanceof UserError)throw e;first=e;
+    if(e instanceof UserError||TRANSIENT(e)||e.status===429)throw e;first=e;
     const text='Read this aloud as a lively, funny cartoon scene. Follow the delivery notes in brackets but do not read them.\n'+ls.map(l=>(sp.length>1?nm(l.speaker)+': ':'')+`[${l.style}] `+l.say).join('\n');
     const speechConfig=sp.length>1?{multiSpeakerVoiceConfig:{speakerVoiceConfigs:sp.map(s=>({speaker:nm(s),voiceConfig:{prebuiltVoiceConfig:{voiceName:cast[s].voice}}}))}}:{voiceConfig:{prebuiltVoiceConfig:{voiceName:cast[sp[0]].voice}}};
     try{j=await api(`/v1beta/models/${m}:generateContent`,{contents:[{parts:[{text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig}});}
-    catch(e2){throw e2.status===429?e2:first;}
+    catch(e2){throw TRANSIENT(e2)||e2.status===429?e2:first;}
   }
   const a=findAudio(j);if(!a)throw new UserError('The voice model returned no audio. Try Babble voices.');
   return bytesToBuffer(fromB64(a.data),a.mime);
@@ -566,7 +592,7 @@ async function voicesAI(sc,cast,onStep){
   for(let c=0;c<chunks.length;c++){
     onStep(`Recording voices (${c+1} of ${chunks.length})`);
     const ls=chunks[c].idx.map(i=>sc.lines[i]);let buf;
-    for(let tries=0;;tries++){try{buf=await ttsChunk(ls,cast);break;}catch(e){if(e.status===429&&!/day|PerDay|RPD/i.test(e.message)&&tries<2){onStep(`Waiting for Google's per-minute limit (${c+1} of ${chunks.length})`);await sleep(22000);continue;}throw e;}}
+    buf=await tryModels('tts',m=>ttsChunk(ls,cast,m),w=>onStep(`${w} (voices ${c+1} of ${chunks.length})`));
     if(buf.sampleRate!==AC().sampleRate){const o=new OfflineAudioContext(1,Math.ceil(buf.duration*AC().sampleRate),AC().sampleRate),s=o.createBufferSource();s.buffer=buf;s.connect(o.destination);s.start();buf=await o.startRendering();}
     splitByGaps(buf,ls.map(l=>l.caption.length+10)).forEach(([a,b],k)=>tl.push({start:off+a,end:off+b,speaker:ls[k].speaker,caption:ls[k].caption}));
     bufs.push(buf);off+=buf.duration+GAP;
@@ -776,32 +802,38 @@ $('#editBtn').onclick=()=>{stopPlay();setRadio('voice2',S.mode||'babble');show('
 $('#animateBtn').onclick=()=>{if(!S.script.lines.length)return;S.mode=radio('voice2');animate();};
 
 /* ---------- pipeline runner ---------- */
-function stepsUI(names){const ul=$('#steps');ul.innerHTML='';names.forEach(n=>{const li=document.createElement('li');li.className='wait';li.innerHTML='<i></i><span></span>';li.lastChild.textContent=n;ul.appendChild(li);});$('#workErr').innerHTML='';$('#workBack').classList.add('hidden');
-  return {set(i,st,label){const li=ul.children[i];li.className=st;if(label)li.lastChild.textContent=label;},fail(i,msg){this.set(i,'err');const d=document.createElement('div');d.className='err';d.textContent=msg;$('#workErr').appendChild(d);$('#workBack').classList.remove('hidden');}};}
+function stepsUI(names){const ul=$('#steps');ul.innerHTML='';names.forEach(n=>{const li=document.createElement('li');li.className='wait';li.innerHTML='<i></i><span></span>';li.lastChild.textContent=n;ul.appendChild(li);});$('#workErr').innerHTML='';$('#workBack').classList.add('hidden');$('#workRetry').classList.add('hidden');
+  return {set(i,st,label){const li=ul.children[i];li.className=st;if(label)li.lastChild.textContent=label;},fail(i,msg){this.set(i,'err');const d=document.createElement('div');d.className='err';d.textContent=msg;$('#workErr').appendChild(d);$('#workBack').classList.remove('hidden');$('#workRetry').classList.remove('hidden');}};}
+$('#workRetry').onclick=()=>{if(S.lastJob==='animate')animate();else run();};
 $('#workBack').onclick=()=>show(S.script?'vScript':'vHome');
 async function run(){
   AC();show('vWork');const local=radio('asr')!=='gemini';
   const ui=stepsUI(['Preparing audio',local?'Transcribing on your phone (free)':'Sending audio to Gemini','Writing the anonymous script','Deleting the recording from memory']);
   let i=0;
   try{
-    ui.set(0,'doing');let {f32}=await prepAudio(S.audio,l=>ui.set(0,'doing',l));ui.set(0,'done','Preparing audio');
-    i=1;ui.set(1,'doing');let src;
-    if(local)src={transcript:await transcribe(f32,$('#langSel').value,l=>ui.set(1,'doing',l))};
-    else src={wav:encodeWav(f32,16000)};
-    f32=null;ui.set(1,'done',local?'Transcribed on your phone':'Audio sent to Gemini');
-    i=2;ui.set(2,'doing');const sc=await makeScript(src);src=null;ui.set(2,'done');
-    i=3;ui.set(3,'doing');S.audio=null;$('#gotAudio').textContent='';refreshHome();ui.set(3,'done');
+    S.lastJob='run';let src=S.cache&&S.cache.blob===S.audio&&S.cache.local===local&&S.cache.lang===$('#langSel').value?S.cache.src:null;
+    if(src){ui.set(0,'done');ui.set(1,'done',local?'Transcribed on your phone':'Audio ready for Gemini');}
+    else{
+      ui.set(0,'doing');let {f32}=await prepAudio(S.audio,l=>ui.set(0,'doing',l));ui.set(0,'done','Preparing audio');
+      i=1;ui.set(1,'doing');
+      if(local)src={transcript:await transcribe(f32,$('#langSel').value,l=>ui.set(1,'doing',l))};
+      else src={wav:encodeWav(f32,16000)};
+      f32=null;ui.set(1,'done',local?'Transcribed on your phone':'Audio ready for Gemini');
+      S.cache={blob:S.audio,local,lang:$('#langSel').value,src};
+    }
+    i=2;ui.set(2,'doing');const sc=await makeScript(src,l=>ui.set(2,'doing',l));src=null;ui.set(2,'done','Writing the anonymous script');
+    i=3;ui.set(3,'doing');S.cache=null;S.audio=null;$('#gotAudio').textContent='';refreshHome();ui.set(3,'done');
     S.script=sc;S.cast=shuffleCast(sc);setRadio('voice2',radio('voice'));renderScript();show('vScript');
   }catch(e){if(!(e instanceof UserError))console.error(e);ui.fail(i,friendly(e,'the script'));}
 }
 async function animate(){
-  show('vWork');const ui=stepsUI([S.mode==='ai'?'Recording AI voices':'Making babble voices','Animating']);
+  S.lastJob='animate';show('vWork');const ui=stepsUI([S.mode==='ai'?'Recording AI voices':'Making babble voices','Animating']);
   try{
     ui.set(0,'doing');S.movie=await buildMovie(S.script,S.mode,l=>ui.set(0,'doing',l));ui.set(0,'done');
     ui.set(1,'doing');try{await document.fonts.load(`700 40px ${FONT}`);}catch(e){}ui.set(1,'done');
     $('#movieTitle').textContent=S.movie.title;$('#approve').checked=false;$('#exportBtn').disabled=true;$('#outBox').classList.add('hidden');$('#exportHint').textContent='';
     show('vMovie');setTimeout(()=>cv.scrollIntoView({behavior:'smooth',block:'center'}),350);drawFrame(S.movie,INTRO+Math.min(0.5,S.movie.timeline[0].start+0.3));
-  }catch(e){console.error(e);ui.fail(0,friendly(e,'the voices'));}
+  }catch(e){if(!(e instanceof UserError))console.error(e);ui.fail(0,friendly(e,'the voices'));}
 }
 
 /* ---------- home: consent, recording, upload ---------- */
@@ -834,7 +866,7 @@ async function startRec(){
   mrTimer=setInterval(()=>{const s=(Date.now()-mrT0)/1000;$('#recTime').textContent=fmt(s);an.getByteTimeDomainData(buf);let p=0;for(const v of buf)p=Math.max(p,Math.abs(v-128));peakSeen=Math.max(peakSeen,p);$('#recLevel').style.width=Math.min(100,p/90*100)+'%';if(s>=900)mr.stop();},200);
 }
 $('#recBtn').onclick=()=>{AC();if(mr)mr.stop();else startRec();};
-$('#fileIn').onchange=e=>{const f=e.target.files[0];if(!f)return;S.audio=f;$('#gotAudio').textContent=`Got "${f.name.slice(0,40)}".`;e.target.value='';refreshHome();};
+$('#fileIn').onchange=e=>{const f=e.target.files[0];if(!f)return;S.audio=f;S.cache=null;$('#gotAudio').textContent=`Got "${f.name.slice(0,40)}".`;e.target.value='';refreshHome();};
 function nudge(el,msg){el.scrollIntoView({behavior:'smooth',block:'center'});el.animate&&el.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:350,iterations:2});if(msg)$('#makeHint').textContent=msg;}
 $('#makeBtn').onclick=()=>{
   if(!$('#consent').checked)return nudge($('#consent').closest('.check'),'Tick the consent box first (step 1).');
