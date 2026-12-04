@@ -1,0 +1,34 @@
+# Kissa: chats into anonymous cartoons
+
+One file (`index.html`) that runs in any phone browser. No server, no database.
+
+**Flow:** everyone ticks consent → record (or upload a phone-call recording) → Gemini writes an anonymous cartoon script → you review and fix it → AI voices or Babble voices → cartoon renders → everyone approves → export MP4 → share to WhatsApp.
+
+## Put it online (5 minutes, free)
+1. On GitHub, create a new **public** repo, e.g. `kissa`.
+2. Upload `index.html` to it.
+3. Go to Settings → Pages → Source: *Deploy from a branch* → `main` / root → Save.
+4. Open `https://<your-username>.github.io/kissa/` on your phone. Use Share → *Add to Home Screen* to get an app icon.
+
+It has to be served over https (GitHub Pages does that); the microphone won't work from a local file.
+
+## Gemini key
+- Get a free key at https://aistudio.google.com/apikey, open Kissa → Settings → paste → **Check key and pick models** → Save.
+- The key is stored only in that phone's browser. Each friend can use their own key, or you can type yours into their phone. Never put the key in `index.html`.
+
+## Free tier limits
+- Script writing: generous free quota.
+- AI voices: Google's free TTS quota is about **10 requests a day per project**. One 2-person cartoon uses 1 request; 3–4 people use 2–3 (Gemini voices at most 2 speakers per request).
+- When that runs out, switch to **Babble** voices. They're free, unlimited, offline, and the most anonymous option.
+
+## Privacy, straight
+- The raw recording goes to Google once, to write the script, and is then dropped from the phone's memory. Kissa never saves it, and no transcript is kept.
+- No speaker labels exist anywhere. Turns are tracked only as A/B/C/D inside the running page, and characters are shuffled each time.
+- **Free tier:** Google may use what you send to improve its products, and human reviewers may see it. Fine for testing with your own chats. **Before friends use it for real, turn on billing** for the key's Google Cloud project; paid use isn't used for training. It costs roughly a few cents per video.
+- The optional "names to double-check" list never leaves the phone. It catches names the AI missed.
+
+## Known limits (v0)
+- Video export records in real time (a 60 s cartoon takes about 65 s), so keep the tab open while it runs. iPhone exports MP4; some Android browsers export WebM, which WhatsApp also accepts.
+- In AI-voice mode, who-speaks-when inside one voice clip is estimated from pauses. It's usually right, but now and then a mouth may start a beat early.
+- Uploads over about 7 minutes go through Google's file upload. If the browser blocks that, trim the clip.
+- Model names change often, so use **Check key and pick models** rather than typing them.

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff6b3d">
+<title>Kissa – chats into cartoons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Kissa: record a consented chat, get back an anonymous cartoon. Everything runs in the browser. */
+:root{--bg:#fff3e2;--card:#fff;--ink:#1f1b2e;--muted:#5f5872;--acc:#ff6b3d;--acc2:#1fa58f;--soft:#ffe2c7;--line:#1f1b2e}
+@media (prefers-color-scheme:dark){:root{--bg:#16132a;--card:#221e3b;--ink:#f7f2ff;--muted:#bdb4dc;--soft:#3a2f5e;--line:#f7f2ff}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.baloo{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+h2{font-size:26px;margin-bottom:6px}
+p{margin:6px 0 12px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 4px}
+.logo{display:flex;gap:10px;align-items:center;font:800 30px/1 "Baloo 2",sans-serif}
+.logo svg{width:44px;height:44px}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:22px;box-shadow:5px 5px 0 var(--line);padding:20px;margin:20px 0}
+.muted{color:var(--muted);font-size:14.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:700 18px/1 "Baloo 2",sans-serif;padding:14px 22px;border-radius:999px;border:2.5px solid var(--line);background:var(--acc);color:#fff;box-shadow:3px 3px 0 var(--line);min-height:50px;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn.teal{background:var(--acc2)}
+.btn.small{font-size:15px;padding:9px 14px;min-height:40px;box-shadow:2px 2px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:inline-block;padding:9px 15px;border:2px solid var(--line);border-radius:999px;font-weight:600;cursor:pointer;min-height:42px}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--acc)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--soft);margin:10px 0;cursor:pointer}
+.check input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--acc)}
+input[type=text],input[type=password],select,textarea{width:100%;font:16px system-ui,sans-serif;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+label.f{display:block;font-weight:700;margin:12px 0 4px}
+.rec{display:flex;align-items:center;gap:18px;margin:8px 0 6px}
+.recbtn{width:88px;height:88px;border-radius:50%;border:3px solid var(--line);background:#ff3d5a;box-shadow:4px 4px 0 var(--line);cursor:pointer;flex:none;display:grid;place-items:center}
+.recbtn i{width:30px;height:30px;border-radius:50%;background:#fff;display:block;transition:border-radius .2s}
+.recbtn.on i{border-radius:6px}
+.recbtn.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,61,90,.25),4px 4px 0 var(--line)}}
+.time{font:800 34px/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.meter{height:10px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:6px;width:160px}
+.meter b{display:block;height:100%;width:0;background:var(--acc2)}
+.ok{color:var(--acc2);font-weight:700}
+.steps{list-style:none;padding:0;margin:8px 0}
+.steps li{display:flex;gap:10px;align-items:center;padding:8px 0;font-weight:600}
+.steps li i{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--line);flex:none}
+.steps li.doing i{border-color:var(--acc);border-right-color:transparent;animation:spin .8s linear infinite}
+.steps li.done i{background:var(--acc2);border-color:var(--acc2)}
+.steps li.err i{background:#ff3d5a;border-color:#ff3d5a}
+.steps li.wait{opacity:.5}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err{background:#ffe0e4;color:#7a0d22;border-radius:14px;padding:12px 14px;font-weight:600;margin:10px 0}
+.lines{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.ln{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:8px;align-items:start}
+.ln canvas{width:44px;height:44px}
+.ln textarea{min-height:48px;resize:vertical;font-size:16px;padding:9px 10px;field-sizing:content;overflow:hidden}
+.ln .x{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.ln .who{font:700 12px "Baloo 2",sans-serif;text-align:center;color:var(--muted)}
+.stagebox{display:flex;justify-content:center;margin:8px 0 14px}
+#stage{height:min(68vh,calc((100vw - 72px)*16/9));max-height:900px;width:auto;aspect-ratio:9/16;border-radius:18px;border:2.5px solid var(--line);background:#000;display:block}
+video{width:100%;max-height:60vh;border-radius:14px;border:2px solid var(--line);background:#000}
+dialog{border:2.5px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--line);background:var(--card);color:var(--ink);max-width:560px;width:calc(100% - 24px);padding:20px}
+dialog::backdrop{background:rgba(20,15,40,.55)}
+.hidden{display:none!important}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700}
+footer{text-align:center;font-size:13px;color:var(--muted);margin-top:30px}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H20l-9 9v-9h1a6 6 0 0 1-6-6z" fill="#ff6b3d" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="18" cy="18" r="3" fill="#fff"/><circle cx="30" cy="18" r="3" fill="#fff"/><path d="M18 25q6 5 12 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    Kissa
+  </div>
+  <button class="btn alt small" id="openSettings" type="button">Settings</button>
+</header>
+<p class="muted" style="margin-top:0">Record a chat with friends, get back an anonymous cartoon to share. No real names, no real voices.</p>
+
+<!-- STEP 1: consent + capture -->
+<section id="vHome">
+  <div class="card">
+    <h2>1. Everyone says yes</h2>
+    <label class="f" for="pplSeg">How many people are talking?</label>
+    <div class="seg" id="pplSeg" role="radiogroup">
+      <label><input type="radio" name="ppl" value="2" checked><span>2</span></label>
+      <label><input type="radio" name="ppl" value="3"><span>3</span></label>
+      <label><input type="radio" name="ppl" value="4"><span>4</span></label>
+    </div>
+    <label class="check"><input type="checkbox" id="consent"><span><b>Everyone in this conversation agreed</b> to be recorded and turned into a cartoon. On phone calls, that includes the other person; in Pennsylvania and many other places that's the law.</span></label>
+    <details>
+      <summary class="muted">Optional: names to double-check (stay on this phone)</summary>
+      <p class="muted">If any of these show up in the script, Kissa swaps them out and flags the line. This list is never sent anywhere.</p>
+      <input type="text" id="scrubNames" placeholder="e.g. Rohan, Priya, Mack" autocomplete="off">
+    </details>
+  </div>
+
+  <div class="card" id="captureCard">
+    <h2>2. Record or upload</h2>
+    <div class="rec">
+      <button class="recbtn" id="recBtn" type="button" aria-label="Start recording" disabled><i></i></button>
+      <div>
+        <div class="time" id="recTime">0:00</div>
+        <div class="meter"><b id="recLevel"></b></div>
+        <div class="muted" id="recHint">Tick the consent box first.</div>
+      </div>
+    </div>
+    <p class="muted">Phone call? Record it with your phone's built-in call recorder (it tells the other person), then upload the file. Max 15 minutes.</p>
+    <div class="row">
+      <label class="btn alt small" for="fileIn" id="fileLbl" style="display:inline-flex;align-items:center">Upload audio</label>
+      <input type="file" id="fileIn" accept="audio/*,video/*" class="hidden" disabled>
+      <span id="gotAudio" class="ok"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Make it fun</h2>
+    <label class="f">Voices</label>
+    <div class="seg">
+      <label><input type="radio" name="voice" value="ai" checked><span>AI voices</span></label>
+      <label><input type="radio" name="voice" value="babble"><span>Babble (free, unlimited)</span></label>
+    </div>
+    <label class="f">Length</label>
+    <div class="seg">
+      <label><input type="radio" name="len" value="30"><span>~30 s</span></label>
+      <label><input type="radio" name="len" value="60" checked><span>~1 min</span></label>
+      <label><input type="radio" name="len" value="90"><span>~1.5 min</span></label>
+    </div>
+    <label class="f">Vibe</label>
+    <div class="seg">
+      <label><input type="radio" name="vibe" value="real" checked><span>Keep it real</span></label>
+      <label><input type="radio" name="vibe" value="drama"><span>Full drama</span></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="makeBtn" type="button" disabled>Make my cartoon</button>
+      <button class="btn alt small" id="demoBtn" type="button">Try a demo</button>
+    </div>
+    <p class="muted" id="makeHint">Needs a recording and a Gemini key (Settings). The demo needs neither.</p>
+  </div>
+</section>
+
+<!-- STEP 2: progress -->
+<section id="vWork" class="hidden">
+  <div class="card">
+    <h2>Cooking your cartoon…</h2>
+    <ul class="steps" id="steps"></ul>
+    <div id="workErr"></div>
+    <div class="row"><button class="btn alt small hidden" id="workBack" type="button">Back</button></div>
+  </div>
+</section>
+
+<!-- STEP 3: script review -->
+<section id="vScript" class="hidden">
+  <div class="card">
+    <h2>Check the script</h2>
+    <p class="muted">No names, no "who said what". Fix anything that still gives someone away, or delete the line. Your recording is already gone from memory.</p>
+    <label class="f" for="epTitle">Episode title</label>
+    <input type="text" id="epTitle" maxlength="60">
+    <div class="row" style="margin-top:12px">
+      <select id="sceneSel" style="width:auto">
+        <option value="room">Living room</option><option value="park">Park</option>
+        <option value="night">Night street</option><option value="phone">Phone call</option>
+      </select>
+      <button class="btn alt small" id="shuffleBtn" type="button">Shuffle characters</button>
+    </div>
+    <div id="flagNote"></div>
+    <div class="lines" id="lines"></div>
+    <label class="f">Voices</label>
+    <div class="seg">
+      <label><input type="radio" name="voice2" value="ai"><span>AI voices</span></label>
+      <label><input type="radio" name="voice2" value="babble"><span>Babble</span></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="animateBtn" type="button">Animate it</button>
+      <button class="btn alt small" id="scriptBack" type="button">Start over</button>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 4: movie -->
+<section id="vMovie" class="hidden">
+  <div class="card">
+    <h2 id="movieTitle">Your cartoon</h2>
+    <div class="stagebox"><canvas id="stage" width="720" height="1280"></canvas></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn teal" id="playBtn" type="button">Play</button>
+      <button class="btn alt small" id="editBtn" type="button">Edit script</button>
+    </div>
+    <label class="check" style="margin-top:16px"><input type="checkbox" id="approve"><span><b>Everyone in it has watched this</b> and is OK with it being shared.</span></label>
+    <div class="row">
+      <button class="btn" id="exportBtn" type="button" disabled>Make the video</button>
+      <span class="muted" id="exportHint"></span>
+    </div>
+    <div id="outBox" class="hidden" style="margin-top:14px">
+      <video id="outVid" controls playsinline></video>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="shareBtn" type="button">Share</button>
+        <a class="btn alt small" id="saveLink" download="kissa.mp4" style="text-decoration:none;display:inline-flex;align-items:center">Save video</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Kissa runs entirely in your browser. Audio goes only to Google's Gemini API using your own key, and the app keeps no copy.</footer>
+</div>
+
+<dialog id="settings">
+  <h2>Settings</h2>
+  <label class="f" for="keyIn">Gemini API key</label>
+  <input type="password" id="keyIn" placeholder="Paste your key from aistudio.google.com" autocomplete="off">
+  <p class="muted">Free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Saved only on this device.</p>
+  <div class="err" style="background:var(--soft);color:var(--ink);font-weight:500">
+    <b>Privacy, honestly:</b> on Google's free tier, Google may use what you send, including the recording, to improve its products, and human reviewers may see it. For real conversations, turn on billing for the key's project. It costs a few cents per video, and paid use isn't used for training.
+  </div>
+  <div class="row"><button class="btn small teal" id="checkKey" type="button">Check key and pick models</button><span id="keyStatus" class="muted"></span></div>
+  <label class="f" for="mScript">Script model</label>
+  <select id="mScript"></select>
+  <label class="f" for="mTts">Voice model</label>
+  <select id="mTts"></select>
+  <div class="row" style="margin-top:16px">
+    <button class="btn small" id="saveSettings" type="button">Save</button>
+    <button class="btn alt small" id="forgetKey" type="button">Forget key</button>
+    <button class="btn alt small" id="closeSettings" type="button">Close</button>
+  </div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const API='https://generativelanguage.googleapis.com';
+const INK='#1f1b2e', W=720, H=1280, INTRO=1.8, OUTRO=2.6, FPS=60;
+const FONT='"Baloo 2", system-ui, sans-serif';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+class UserError extends Error{}
+
+/* ---------- characters (original designs) ---------- */
+const CHARS=[
+ {id:'mango',name:'Mango',kind:'cat',body:'#ff9f43',belly:'#ffe0b8',voice:'Puck',pitch:330,wave:'triangle'},
+ {id:'pickle',name:'Pickle',kind:'frog',body:'#5cc36b',belly:'#d3f5c2',voice:'Kore',pitch:240,wave:'square'},
+ {id:'biscuit',name:'Biscuit',kind:'bear',body:'#b07a52',belly:'#efd2b0',voice:'Charon',pitch:165,wave:'sawtooth'},
+ {id:'blu',name:'Blu',kind:'bird',body:'#4aa3ff',belly:'#d3e9ff',voice:'Leda',pitch:430,wave:'sine'}
+];
+const S={ppl:2,audio:null,audioDur:0,script:null,cast:null,movie:null,playing:null,video:null};
+let AC_=null;
+const AC=()=>{if(!AC_){const C=window.AudioContext||window.webkitAudioContext;AC_=new C();} if(AC_.state==='suspended')AC_.resume(); return AC_;};
+
+/* ---------- views ---------- */
+const views=['vHome','vWork','vScript','vMovie'];
+function show(v){views.forEach(id=>$('#'+id).classList.toggle('hidden',id!==v));window.scrollTo({top:0,behavior:'smooth'});}
+const radio=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value;
+function setRadio(n,v){const el=document.querySelector(`input[name=${n}][value="${v}"]`);if(el)el.checked=true;}
+
+/* ---------- settings ---------- */
+const getKey=()=>store.get('kissa.key')||'';
+const models=()=>({script:store.get('kissa.mScript')||'gemini-flash-latest',tts:store.get('kissa.mTts')||'gemini-3.1-flash-tts-preview'});
+function fillModelSelect(sel,list,cur){sel.innerHTML='';const ids=[...new Set([cur,...list].filter(Boolean))];for(const id of ids){const o=document.createElement('option');o.value=id;o.textContent=id;sel.appendChild(o);}sel.value=cur;}
+function openSettings(){$('#keyIn').value=getKey();const m=models();fillModelSelect($('#mScript'),[],m.script);fillModelSelect($('#mTts'),[],m.tts);$('#keyStatus').textContent='';$('#settings').showModal();}
+const ver=id=>{const m=id.match(/gemini-(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):0;};
+function rank(id){return ver(id)*10-(/lite/.test(id)?3:0)-(/(preview|exp)/.test(id)?1:0)-(/\d{2}-\d{4}|-\d{3}$/.test(id)?.5:0);}
+async function checkKey(){
+  const key=$('#keyIn').value.trim();if(!key){$('#keyStatus').textContent='Paste a key first.';return;}
+  $('#keyStatus').textContent='Checking…';
+  try{
+    const r=await fetch(API+'/v1beta/models?pageSize=1000',{headers:{'x-goog-api-key':key}});
+    const j=await r.json();if(!r.ok)throw new Error(j?.error?.message||r.statusText);
+    const ids=(j.models||[]).map(m=>m.name.replace(/^models\//,''));
+    const scr=ids.filter(i=>/gemini/.test(i)&&/flash/.test(i)&&!/(tts|image|live|audio|embed|computer|robotics|transcribe|thinking)/.test(i)).sort((a,b)=>rank(b)-rank(a));
+    const tts=ids.filter(i=>/tts/.test(i)).sort((a,b)=>(rank(b)-(/pro/.test(b)?5:0))-(rank(a)-(/pro/.test(a)?5:0)));
+    fillModelSelect($('#mScript'),scr,scr[0]||models().script);
+    fillModelSelect($('#mTts'),tts,tts[0]||models().tts);
+    $('#keyStatus').innerHTML='<span class="ok">Key works.</span> Best models picked.';
+  }catch(e){$('#keyStatus').textContent='That key did not work: '+e.message;}
+}
+$('#openSettings').onclick=openSettings;
+$('#checkKey').onclick=checkKey;
+$('#closeSettings').onclick=()=>$('#settings').close();
+$('#saveSettings').onclick=()=>{const k=$('#keyIn').value.trim();if(k)store.set('kissa.key',k);store.set('kissa.mScript',$('#mScript').value);store.set('kissa.mTts',$('#mTts').value);$('#settings').close();refreshHome();};
+$('#forgetKey').onclick=()=>{store.del('kissa.key');$('#keyIn').value='';$('#keyStatus').textContent='Key removed from this device.';refreshHome();};
+
+/* ---------- Gemini helpers ---------- */
+async function api(path,body,method='POST'){
+  const key=getKey();if(!key)throw new UserError('Add your Gemini API key in Settings first.');
+  let r;
+  try{r=await fetch(API+path,{method,headers:{'x-goog-api-key':key,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});}
+  catch(e){throw new UserError('Could not reach Google. Check your internet connection.');}
+  const txt=await r.text();let j=null;try{j=JSON.parse(txt)}catch(e){}
+  if(!r.ok){const e=new Error(j?.error?.message||txt.slice(0,240)||r.statusText);e.status=r.status;throw e;}
+  return j;
+}
+function friendly(e,what){
+  if(e instanceof UserError)return e.message;
+  const m=String(e.message||e);
+  if(e.status===429)return /day|PerDay|RPD/i.test(m)?`Google's free daily limit for ${what} is used up on this key. Switch to Babble voices, or try again after midnight Pacific time.`:`Google is rate-limiting ${what} right now. Wait a minute and try again.`;
+  if(/API key not valid|API_KEY_INVALID/i.test(m))return 'That API key was rejected. Check it in Settings.';
+  if(e.status===403)return 'This key is not allowed to use that model (region or permissions). Try another model in Settings.';
+  if(e.status===404)return `The model in Settings was not found. Open Settings and press "Check key and pick models".`;
+  return `${what[0].toUpperCase()+what.slice(1)} failed: ${m}`;
+}
+const toB64=buf=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(new Blob([buf]));});
+function fromB64(s){const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
+
+async function uploadFile(buf){
+  const key=getKey();
+  const st=await fetch(API+'/upload/v1beta/files',{method:'POST',headers:{'x-goog-api-key':key,'X-Goog-Upload-Protocol':'resumable','X-Goog-Upload-Command':'start','X-Goog-Upload-Header-Content-Length':String(buf.byteLength),'X-Goog-Upload-Header-Content-Type':'audio/wav','Content-Type':'application/json'},body:JSON.stringify({file:{display_name:'kissa-clip'}})});
+  const url=st.ok&&st.headers.get('x-goog-upload-url');
+  if(!url)throw new UserError('This recording is too long to send from the browser. Trim it to under about 7 minutes and try again.');
+  const up=await fetch(url,{method:'POST',headers:{'X-Goog-Upload-Offset':'0','X-Goog-Upload-Command':'upload, finalize'},body:buf});
+  let f=(await up.json()).file;
+  for(let i=0;i<40&&f&&f.state==='PROCESSING';i++){await sleep(1500);f=await api('/v1beta/'+f.name,null,'GET');}
+  if(!f||f.state==='FAILED')throw new UserError('Google could not process the audio file.');
+  return f;
+}
+
+/* ---------- audio prep: decode → 16 kHz mono WAV ---------- */
+function encodeWav(f32,sr){
+  const b=new ArrayBuffer(44+f32.length*2),v=new DataView(b);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  w(0,'RIFF');v.setUint32(4,36+f32.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,f32.length*2,true);
+  for(let i=0;i<f32.length;i++){const s=Math.max(-1,Math.min(1,f32[i]));v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true);}
+  return b;
+}
+async function prepAudio(blob){
+  let dec;
+  try{dec=await AC().decodeAudioData(await blob.arrayBuffer());}
+  catch(e){throw new UserError("This file's audio couldn't be read. Try an MP3, M4A or WAV.");}
+  if(dec.duration<8)throw new UserError('That clip is under 8 seconds. Record a bit more chat.');
+  if(dec.duration>15*60+5)throw new UserError('That clip is over 15 minutes. Trim it and try again.');
+  const sr=16000,off=new OfflineAudioContext(1,Math.ceil(dec.duration*sr),sr);
+  const src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
+  const out=await off.startRendering();
+  return {wav:encodeWav(out.getChannelData(0),sr),dur:dec.duration};
+}
+
+/* ---------- step 1: audio → anonymous script ---------- */
+const SCHEMA={type:'OBJECT',properties:{
+  title:{type:'STRING'},scene:{type:'STRING',enum:['room','park','night','phone']},
+  lines:{type:'ARRAY',items:{type:'OBJECT',properties:{
+    speaker:{type:'STRING',enum:['A','B','C','D']},say:{type:'STRING'},caption:{type:'STRING'},style:{type:'STRING'}},
+    required:['speaker','say','caption','style']}}},required:['title','scene','lines']};
+function scriptPrompt(ppl,secs,vibe){
+  return `You are the writer for "Kissa", an app that turns a consented recording of friends talking (in person or on a phone call) into a short, funny cartoon. The audio is attached. About ${ppl} people are in it.
+
+Write a cartoon script from it. Follow every rule.
+
+ANONYMITY (most important)
+- Never output anyone's real name, nickname or username, or anything describing who a speaker is (no gender, age, job, relationship, accent or voice description).
+- Label the distinct voices "A", "B", "C", "D" in order of first appearance in your script. The labels exist only for the animator.
+- Replace names people call each other with neutral words (yaar, bro, bhai, boss, dude) or silly invented nicknames. Replace companies, colleges, schools, street, area and building names, small towns, phone numbers, emails, vehicle numbers, and exact dates or amounts tied to a person with generic stand-ins ("the office", "that cafe", "my building", "next week").
+- Lightly reword distinctive catchphrases or verbal tics so no one can be recognised by how they talk. Keep the meaning and the joke.
+- Leave out gossip about people who are not in the conversation, and anything about health, money trouble or romance details, or anything that would embarrass or hurt someone if shared. Keep it PG-13.
+
+STORY
+- Pick the funniest or most entertaining stretch and shape it into a scene of about ${secs} seconds of speech (about ${Math.round(secs*2.4)} words in total), with a setup, a build and a punchline. You may cut filler, tighten and lightly reorder lines. Do not invent events that did not happen.
+- ${vibe==='drama'?'Play it up: dramatic pauses, over-the-top reactions, sitcom energy.':'Stay close to how it really went, just tighter and funnier.'}
+- At most 24 lines; each line under 30 words.
+
+LANGUAGE
+- Keep the original language mix (English, Hindi, Marathi, Hinglish, whatever they spoke).
+- "say": the line as a voice actor should speak it. Write Hindi and Marathi words in Devanagari and English words in Latin script. Where natural, add short English vocal tags in angle brackets: <laugh>, <sigh>, <short pause>, <gasp>.
+- "caption": the same line for subtitles, entirely in Roman script, with no tags.
+- "style": 2 to 5 words of delivery direction in English, e.g. "deadpan and tired" or "outraged, fast".
+
+ALSO
+- "title": a funny episode title of 2 to 6 words, with no names.
+- "scene": "phone" if it sounds like a phone call between exactly two people, otherwise "room", "park" or "night" to match the mood.
+- If there is no usable speech, return an empty "lines" array and say so in "title".
+Return only JSON that matches the schema. Never include a verbatim transcript.`;
+}
+function cleanScript(raw){
+  let s=raw;if(typeof s==='string'){s=s.replace(/^```(?:json)?\s*|\s*```$/g,'');s=JSON.parse(s);}
+  const map={};let next=0;const L='ABCD';
+  const lines=(s.lines||[]).filter(l=>l&&L.includes(l.speaker)&&String(l.caption||l.say||'').trim()).slice(0,24).map(l=>{
+    if(!(l.speaker in map))map[l.speaker]=L[next++];
+    const caption=String(l.caption||l.say).replace(/<[^>]{1,20}>/g,'').replace(/\s+/g,' ').trim();
+    return {speaker:map[l.speaker],say:String(l.say||caption).trim(),caption,style:String(l.style||'natural').slice(0,60)};
+  });
+  return {title:String(s.title||'Untitled episode').slice(0,60),scene:['room','park','night','phone'].includes(s.scene)?s.scene:'room',lines,flagged:[]};
+}
+function scrubLocal(sc){
+  const names=($('#scrubNames').value||'').split(/[,;\n]/).map(x=>x.trim()).filter(x=>x.length>1);
+  if(!names.length)return sc;
+  const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp('(^|[^\\p{L}])('+names.map(esc).join('|')+')(?=$|[^\\p{L}])','giu');
+  sc.lines.forEach((l,i)=>{const a=l.caption,b=l.say;l.caption=a.replace(re,'$1yaar');l.say=b.replace(re,'$1yaar');if(a!==l.caption||b!==l.say)sc.flagged.push(i);});
+  return sc;
+}
+async function makeScript(wav){
+  const ppl=+radio('ppl'),secs=+radio('len'),vibe=radio('vibe');
+  let part,uploaded=null;
+  if(wav.byteLength<14e6)part={inlineData:{mimeType:'audio/wav',data:await toB64(wav)}};
+  else{uploaded=await uploadFile(wav);part={fileData:{mimeType:'audio/wav',fileUri:uploaded.uri}};}
+  let j;
+  try{j=await api(`/v1beta/models/${models().script}:generateContent`,{contents:[{role:'user',parts:[part,{text:scriptPrompt(ppl,secs,vibe)}]}],generationConfig:{responseMimeType:'application/json',responseSchema:SCHEMA,temperature:0.9}});}
+  finally{if(uploaded)api('/v1beta/'+uploaded.name,null,'DELETE').catch(()=>{});}
+  const c=j?.candidates?.[0];
+  if(!c||/SAFETY|PROHIBITED|BLOCK/.test(c.finishReason||'')||j?.promptFeedback?.blockReason)throw new UserError("Google's safety filter blocked this clip. Try a different part of the conversation.");
+  const text=(c.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+  let sc;try{sc=cleanScript(text);}catch(e){throw new UserError('The script came back garbled. Press Back and try again.');}
+  if(!sc.lines.length)throw new UserError('No usable speech found: '+sc.title);
+  return scrubLocal(sc);
+}
+
+/* ---------- step 2a: AI voices (Gemini TTS, ≤2 speakers per request) ---------- */
+function chunkLines(lines){
+  const out=[];let cur=null;
+  lines.forEach((l,i)=>{if(!cur||(!cur.sp.has(l.speaker)&&cur.sp.size>=2)||cur.idx.length>=14){cur={sp:new Set(),idx:[]};out.push(cur);}cur.sp.add(l.speaker);cur.idx.push(i);});
+  return out;
+}
+function findAudio(o){
+  if(!o||typeof o!=='object')return null;
+  if(o.inlineData&&o.inlineData.data)return {data:o.inlineData.data,mime:o.inlineData.mimeType||''};
+  if(o.type==='audio'&&typeof o.data==='string')return {data:o.data,mime:o.mime_type||o.mimeType||''};
+  let last=null;for(const k in o){const f=findAudio(o[k]);if(f)last=f;}return last;
+}
+async function bytesToBuffer(u8,mime){
+  const isWav=u8[0]===82&&u8[1]===73&&u8[2]===70&&u8[3]===70;
+  if(isWav||/mp3|mpeg|ogg|wav/.test(mime)){try{return await AC().decodeAudioData(u8.buffer.slice(u8.byteOffset,u8.byteOffset+u8.byteLength));}catch(e){}}
+  const rate=+(String(mime).match(/rate=(\d+)/)||[0,24000])[1],n=u8.length>>1,dv=new DataView(u8.buffer,u8.byteOffset,n*2);
+  const buf=AC().createBuffer(1,Math.max(1,n),rate),ch=buf.getChannelData(0);
+  for(let i=0;i<n;i++)ch[i]=dv.getInt16(i*2,true)/32768;
+  return buf;
+}
+async function ttsChunk(ls,cast){
+  const sp=[...new Set(ls.map(l=>l.speaker))],nm=s=>cast[s].name,m=models().tts;
+  const body={model:m,input:[{type:'user_input',content:ls.map(l=>({type:'text',text:l.say,annotations:[sp.length>1?{type:'speech_metadata',speaker:nm(l.speaker),style:l.style}:{type:'speech_metadata',style:l.style}]}))}],
+    response_format:{type:'audio'},generation_config:{speech_config:sp.length>1?{speakers:sp.map(s=>({speaker:nm(s),voice:cast[s].voice}))}:[{voice:cast[sp[0]].voice}]}};
+  let j,first;
+  try{j=await api('/v1beta/interactions',body);}
+  catch(e){
+    if(e.status===429||e instanceof UserError)throw e;first=e;
+    const text='Read this aloud as a lively, funny cartoon scene. Follow the delivery notes in brackets but do not read them.\n'+ls.map(l=>(sp.length>1?nm(l.speaker)+': ':'')+`[${l.style}] `+l.say).join('\n');
+    const speechConfig=sp.length>1?{multiSpeakerVoiceConfig:{speakerVoiceConfigs:sp.map(s=>({speaker:nm(s),voiceConfig:{prebuiltVoiceConfig:{voiceName:cast[s].voice}}}))}}:{voiceConfig:{prebuiltVoiceConfig:{voiceName:cast[sp[0]].voice}}};
+    try{j=await api(`/v1beta/models/${m}:generateContent`,{contents:[{parts:[{text}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig}});}
+    catch(e2){throw e2.status===429?e2:first;}
+  }
+  const a=findAudio(j);if(!a)throw new UserError('The voice model returned no audio. Try Babble voices.');
+  return bytesToBuffer(fromB64(a.data),a.mime);
+}
+function rmsFrames(buf,hopSec){
+  const d=buf.getChannelData(0),hop=Math.max(1,Math.round(buf.sampleRate*hopSec)),out=new Float32Array(Math.ceil(d.length/hop));
+  for(let f=0;f<out.length;f++){let s=0,n=0;for(let i=f*hop;i<Math.min(d.length,(f+1)*hop);i++){s+=d[i]*d[i];n++;}out[f]=Math.sqrt(s/Math.max(1,n));}
+  return out;
+}
+const pct=(arr,p)=>{const a=Array.from(arr).sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor(a.length*p))]||1e-6;};
+/* split one multi-line TTS clip into per-line spans: snap expected boundaries to the longest nearby silences */
+function splitByGaps(buf,weights){
+  const n=weights.length,dur=buf.duration;if(n===1)return [[0,dur]];
+  const hop=0.02,r=rmsFrames(buf,hop),thr=pct(r,0.95)*0.08,gaps=[];
+  let s=-1;for(let i=0;i<=r.length;i++){const q=i<r.length&&r[i]<thr;if(q&&s<0)s=i;if(!q&&s>=0){if(i-s>=6)gaps.push({t:(s+i)/2*hop,len:(i-s)*hop});s=-1;}}
+  const tot=weights.reduce((a,b)=>a+b,0);let acc=0,prev=0;const b=[];
+  for(let k=0;k<n-1;k++){
+    acc+=weights[k];const target=acc/tot*dur;let best=null,bs=-1e9;
+    for(const g of gaps){if(g.used||g.t<=prev+0.25||g.t>=dur-0.25)continue;const sc=g.len*3-Math.abs(g.t-target)*1.2;if(sc>bs){bs=sc;best=g;}}
+    let t=best&&Math.abs(best.t-target)<2.5?(best.used=true,best.t):target;t=Math.max(prev+0.2,Math.min(t,dur-0.2*(n-1-k)));b.push(t);prev=t;
+  }
+  return [0,...b].map((t,i)=>[t,i<b.length?b[i]:dur]);
+}
+function concat(bufs,gap){
+  const sr=bufs[0].sampleRate,g=Math.round(gap*sr);let len=0;bufs.forEach((b,i)=>len+=Math.round(b.duration*sr)+(i?g:0));
+  const out=AC().createBuffer(1,len,sr),o=out.getChannelData(0);let p=0;
+  bufs.forEach((b,i)=>{if(i)p+=g;const ch=b.numberOfChannels,n=Math.round(b.duration*sr);for(let c=0;c<ch;c++){const d=b.getChannelData(c);for(let k=0;k<n&&k<d.length;k++)o[p+k]+=d[k]/ch;}p+=n;});
+  return out;
+}
+async function voicesAI(sc,cast,onStep){
+  const chunks=chunkLines(sc.lines),bufs=[],tl=[];let off=0;const GAP=0.3;
+  for(let c=0;c<chunks.length;c++){
+    onStep(`Recording voices (${c+1} of ${chunks.length})`);
+    const ls=chunks[c].idx.map(i=>sc.lines[i]);let buf;
+    for(let tries=0;;tries++){try{buf=await ttsChunk(ls,cast);break;}catch(e){if(e.status===429&&!/day|PerDay|RPD/i.test(e.message)&&tries<2){onStep(`Waiting for Google's per-minute limit (${c+1} of ${chunks.length})`);await sleep(22000);continue;}throw e;}}
+    if(buf.sampleRate!==AC().sampleRate){const o=new OfflineAudioContext(1,Math.ceil(buf.duration*AC().sampleRate),AC().sampleRate),s=o.createBufferSource();s.buffer=buf;s.connect(o.destination);s.start();buf=await o.startRendering();}
+    splitByGaps(buf,ls.map(l=>l.caption.length+10)).forEach(([a,b],k)=>tl.push({start:off+a,end:off+b,speaker:ls[k].speaker,caption:ls[k].caption}));
+    bufs.push(buf);off+=buf.duration+GAP;
+  }
+  return {buffer:concat(bufs,GAP),timeline:tl};
+}
+
+/* ---------- step 2b: Babble voices (offline, free, unlimited) ---------- */
+async function voicesBabble(sc,cast){
+  const sr=AC().sampleRate,sched=[],tl=[];let t=0.25;
+  for(const l of sc.lines){
+    const c=cast[l.speaker],st=t,first=sched.length;let k=0;
+    for(const ch of l.caption.toLowerCase()){
+      if(/\s/.test(ch)){t+=0.05;continue;}
+      if(/[.,!?;:…\-]/.test(ch)){t+=/[!?]/.test(ch)?0.17:0.12;continue;}
+      if(!/[\p{L}\p{N}]/u.test(ch))continue;
+      const vow=/[aeiouyाीूेैोौ]/.test(ch);if(!vow&&(k++%2))continue;
+      const code=ch.codePointAt(0),f=c.pitch*Math.pow(2,(((code*7)%9)-4)/24)*(vow?1.07:0.96);
+      sched.push({t,f,d:vow?0.085:0.06,w:c.wave});t+=0.064;
+    }
+    if(/\?\s*$/.test(l.caption))sched.slice(Math.max(first,sched.length-3)).forEach(s=>s.f*=1.25);
+    tl.push({start:st,end:t,speaker:l.speaker,caption:l.caption});t+=0.34;
+  }
+  const off=new OfflineAudioContext(1,Math.ceil((t+0.3)*sr),sr),lp=off.createBiquadFilter(),m=off.createGain();
+  lp.type='lowpass';lp.frequency.value=3200;m.gain.value=0.5;m.connect(lp);lp.connect(off.destination);
+  for(const s of sched){
+    const o=off.createOscillator(),g=off.createGain();o.type=s.w;
+    o.frequency.setValueAtTime(s.f,s.t);o.frequency.linearRampToValueAtTime(s.f*1.08,s.t+s.d);
+    g.gain.setValueAtTime(0.0001,s.t);g.gain.linearRampToValueAtTime(s.w==='sawtooth'||s.w==='square'?0.18:0.35,s.t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,s.t+s.d);
+    o.connect(g);g.connect(m);o.start(s.t);o.stop(s.t+s.d+0.02);
+  }
+  return {buffer:await off.startRendering(),timeline:tl};
+}
+
+/* ---------- movie assembly ---------- */
+function shuffleCast(sc){
+  const sp=[...new Set(sc.lines.map(l=>l.speaker))].sort(),pool=[...CHARS];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  const cast={};sp.forEach((s,i)=>cast[s]=pool[i]);return cast;
+}
+function envelope(buf){const r=rmsFrames(buf,1/FPS),p=pct(r,0.95);return r.map(v=>Math.pow(Math.min(1,v/p),0.7));}
+async function buildMovie(sc,mode,onStep){
+  const v=mode==='ai'?await voicesAI(sc,S.cast,onStep):await voicesBabble(sc,S.cast);
+  const speakers=[...new Set(sc.lines.map(l=>l.speaker))].sort();
+  return {title:sc.title,scene:sc.scene==='phone'&&speakers.length!==2?'room':sc.scene,cast:S.cast,speakers,buffer:v.buffer,timeline:v.timeline,env:envelope(v.buffer),audioDur:v.buffer.duration,total:INTRO+v.buffer.duration+OUTRO,phase:Math.random()*10};
+}
+
+/* ---------- drawing ---------- */
+const cv=$('#stage');let g=cv.getContext('2d');
+function ell(x,y,rx,ry,rot){g.beginPath();g.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),rot||0,0,Math.PI*2);}
+function circ(x,y,r){ell(x,y,r,r);}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function lin(y0,y1,stops){const gr=g.createLinearGradient(0,y0,0,y1);stops.forEach((c,i)=>gr.addColorStop(i/(stops.length-1),c));return gr;}
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+
+function drawScene(scene,T){
+  if(scene==='park'){
+    g.fillStyle=lin(0,900,['#7fcfff','#dff5ff']);g.fillRect(0,0,W,900);
+    g.fillStyle='#ffd24a';circ(590,170,62);g.fill();
+    g.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<3;i++){const x=((i*260+T*14)%(W+260))-130,y=140+i*90;ell(x,y,70,26);g.fill();ell(x+40,y-16,46,24);g.fill();}
+    g.fillStyle='#8fd77a';ell(140,930,420,170);g.fill();g.fillStyle='#74c862';ell(600,950,380,150);g.fill();
+    g.fillStyle='#62b955';g.fillRect(0,900,W,H-900);
+    for(const tx of [70,660]){g.fillStyle='#8a5a3a';g.fillRect(tx-14,640,28,240);g.fillStyle='#3f9c4f';circ(tx,600,95);g.fill();g.fillStyle='rgba(255,255,255,.15)';circ(tx-30,570,40);g.fill();}
+    g.fillStyle='rgba(0,0,0,.06)';for(let i=0;i<40;i++){g.fillRect(rnd(i)*W,920+rnd(i+50)*340,18,4);}
+  }else if(scene==='night'){
+    g.fillStyle=lin(0,930,['#141238','#3c2f70']);g.fillRect(0,0,W,930);
+    for(let i=0;i<60;i++){g.globalAlpha=.4+.6*Math.abs(Math.sin(T*1.5+i));g.fillStyle='#fff';g.fillRect(rnd(i)*W,rnd(i+9)*520,3,3);}g.globalAlpha=1;
+    g.fillStyle='#fff6c9';circ(560,150,52);g.fill();g.fillStyle='#3c2f70';circ(585,135,48);g.fill();
+    const bl=[[0,520,150],[150,600,120],[270,470,170],[440,560,130],[570,500,150]];
+    for(const [x,y,w] of bl){g.fillStyle='#231d4a';g.fillRect(x,y,w,930-y);for(let wy=y+30;wy<900;wy+=58)for(let wx=x+18;wx<x+w-20;wx+=40){g.fillStyle=rnd(wx*3+wy)>.45?'#ffd76a':'#3a3168';g.fillRect(wx,wy,20,28);}}
+    g.fillStyle='#2b2546';g.fillRect(0,930,W,H-930);g.fillStyle='#4a4370';for(let x=20;x<W;x+=140)g.fillRect(x,1180,80,10);
+    const glow=g.createRadialGradient(640,700,10,640,700,260);glow.addColorStop(0,'rgba(255,220,120,.45)');glow.addColorStop(1,'rgba(255,220,120,0)');g.fillStyle=glow;g.fillRect(380,450,520,600);
+    g.fillStyle='#16132e';g.fillRect(632,690,14,320);g.fillStyle='#ffe28a';rr(606,664,66,34,10);g.fill();
+  }else if(scene==='phone'){
+    g.fillStyle=lin(0,640,['#ffbf7a','#ff7e5f']);g.fillRect(0,0,W,640);
+    g.fillStyle=lin(640,H,['#7de8cf','#3aa0d8']);g.fillRect(0,640,W,H-640);
+    g.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<14;i++){circ(rnd(i)*W,rnd(i+3)*600+20,10+rnd(i+7)*26);g.fill();circ(rnd(i+20)*W,660+rnd(i+30)*600,10+rnd(i+40)*26);g.fill();}
+    g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,600,W,40);g.fillRect(0,1240,W,40);
+  }else{
+    g.fillStyle=lin(0,880,['#ffe9cf','#ffd9b0']);g.fillRect(0,0,W,880);
+    g.fillStyle='#ffcf9e';for(let x=0;x<W;x+=60)g.fillRect(x,0,26,880);
+    g.lineWidth=8;g.strokeStyle=INK;g.fillStyle=lin(170,420,['#8fd3ff','#d8f2ff']);rr(420,170,230,250,14);g.fill();g.stroke();
+    g.beginPath();g.moveTo(535,170);g.lineTo(535,420);g.moveTo(420,295);g.lineTo(650,295);g.stroke();
+    g.fillStyle='#2bb3a3';rr(70,220,160,120,10);g.fill();g.stroke();g.fillStyle='#ffd24a';circ(150,280,30);g.fill();
+    g.fillStyle='#c98b5a';g.fillRect(0,880,W,H-880);g.strokeStyle='rgba(0,0,0,.15)';g.lineWidth=3;for(let y=930;y<H;y+=70){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+    g.fillStyle='#e0566b';ell(360,1110,330,90);g.fill();g.fillStyle='rgba(255,255,255,.18)';ell(360,1110,250,60);g.fill();
+  }
+}
+function layout(m){
+  const n=m.speakers.length,pos={};
+  if(m.scene==='phone'){pos[m.speakers[0]]={x:360,y:548,s:122,top:40,bot:560};pos[m.speakers[1]]={x:360,y:1205,s:122,top:690,bot:1220};return pos;}
+  const s={1:180,2:150,3:104,4:84}[n],xs={1:[360],2:[200,520],3:[130,360,590],4:[90,270,450,630]}[n];
+  m.speakers.forEach((sp,i)=>pos[sp]={x:xs[i],y:1070,s,top:120,bot:1070});return pos;
+}
+function drawCritter(c,x,y,s,mouth,talk,T,look,ph){
+  const bob=talk?-Math.abs(Math.sin(T*8+ph))*s*0.08:Math.sin(T*1.7+ph)*s*0.025,cy=y-s+bob,lw=Math.max(3,s*0.045),k=c.kind;
+  g.lineJoin='round';g.lineCap='round';g.lineWidth=lw;g.strokeStyle=INK;
+  g.fillStyle='rgba(20,15,40,.2)';ell(x,y+s*0.04,s*0.95,s*0.16);g.fill();
+  if(k==='cat')for(const sx of [-1,1]){g.beginPath();g.moveTo(x+sx*s*.85,cy-s*.35);g.lineTo(x+sx*s*.62,cy-s*1.32);g.lineTo(x+sx*s*.12,cy-s*.86);g.closePath();g.fillStyle=c.body;g.fill();g.stroke();g.beginPath();g.moveTo(x+sx*s*.68,cy-s*.58);g.lineTo(x+sx*s*.6,cy-s*1.06);g.lineTo(x+sx*s*.33,cy-s*.84);g.closePath();g.fillStyle='#ffb3a7';g.fill();}
+  if(k==='bear')for(const sx of [-1,1]){circ(x+sx*s*.68,cy-s*.72,s*.3);g.fillStyle=c.body;g.fill();g.stroke();circ(x+sx*s*.68,cy-s*.72,s*.15);g.fillStyle=c.belly;g.fill();}
+  if(k==='bird')for(const i of [-1,0,1]){ell(x+i*s*.2,cy-s*1.02,s*.1,s*.26,i*.45);g.fillStyle='#ffcf3a';g.fill();g.stroke();}
+  if(k==='frog')for(const sx of [-1,1]){circ(x+sx*s*.48,cy-s*.72,s*.36);g.fillStyle=c.body;g.fill();g.stroke();}
+  if(k==='frog')ell(x,cy+s*.08,s*1.15,s*.88);else circ(x,cy,s);
+  g.fillStyle=c.body;g.fill();g.stroke();
+  g.fillStyle=c.belly;ell(x,cy+s*(k==='frog'?.45:.5),s*.6,s*(k==='frog'?.38:.4));g.fill();
+  if(k==='bird'){g.fillStyle=c.body;ell(x+s*.9,cy+s*.15,s*.22,s*.42,-.5+Math.sin(T*(talk?14:3))*.15);g.fill();g.stroke();}
+  g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=lw*1.3;g.beginPath();g.arc(x,cy,s*.8,Math.PI*1.12,Math.PI*1.42);g.stroke();g.strokeStyle=INK;g.lineWidth=lw;
+  const blink=((T+ph*3)%4.2)<0.13,ex=k==='frog'?.48:.34,ey=k==='frog'?-.74:-.22,er=k==='frog'?.2:.19;
+  for(const sx of [-1,1]){const px=x+sx*s*ex,py=cy+s*ey;
+    if(blink){g.beginPath();g.moveTo(px-s*er,py);g.lineTo(px+s*er,py);g.stroke();}
+    else{circ(px,py,s*er);g.fillStyle='#fff';g.fill();g.stroke();g.fillStyle=INK;circ(px+look*s*.07,py+s*.02,s*er*.5);g.fill();g.fillStyle='#fff';circ(px+look*s*.07-s*.04,py-s*.04,s*er*.17);g.fill();}}
+  g.fillStyle='rgba(255,110,140,.35)';for(const sx of [-1,1]){circ(x+sx*s*.6,cy+s*.14,s*.12);g.fill();}
+  let my=cy+s*(k==='frog'?.18:k==='bear'?.38:.27);
+  if(k==='bear'){g.fillStyle=c.belly;ell(x,cy+s*.3,s*.38,s*.28);g.fill();g.stroke();g.fillStyle=INK;ell(x,cy+s*.16,s*.1,s*.07);g.fill();}
+  if(k==='cat'){g.fillStyle='#ff8fa0';g.beginPath();g.moveTo(x-s*.07,cy+s*.08);g.lineTo(x+s*.07,cy+s*.08);g.lineTo(x,cy+s*.15);g.closePath();g.fill();
+    g.lineWidth=lw*.6;for(const sx of [-1,1])for(const dy of [-.04,.06]){g.beginPath();g.moveTo(x+sx*s*.42,cy+s*(.16+dy));g.lineTo(x+sx*s*.85,cy+s*(.1+dy*2));g.stroke();}g.lineWidth=lw;}
+  if(k==='bird'){const op=mouth*s*.2;my=cy+s*.08;
+    g.fillStyle='#ff9f1a';g.beginPath();g.moveTo(x-s*.16,my+s*.02);g.lineTo(x+s*.16,my+s*.02);g.lineTo(x,my+s*.16+op);g.closePath();g.fill();g.stroke();
+    if(op>2){g.fillStyle='#4a1530';g.beginPath();g.moveTo(x-s*.12,my+s*.03);g.lineTo(x+s*.12,my+s*.03);g.lineTo(x,my+s*.03+op*.8);g.closePath();g.fill();}
+    g.fillStyle='#ffc23a';g.beginPath();g.moveTo(x-s*.2,my-s*.04);g.lineTo(x+s*.2,my-s*.04);g.lineTo(x,my+s*.12);g.closePath();g.fill();g.stroke();return;}
+  const mw=k==='frog'?s*.62:s*.3;
+  if(mouth<0.07){g.beginPath();g.arc(x,my-mw*.55,mw*.85,Math.PI*.22,Math.PI*.78);g.stroke();}
+  else{const mh=s*.03+mouth*s*(k==='frog'?.32:.26);ell(x,my+mh*.25,mw*.5+mouth*s*.04,mh);g.fillStyle='#4a1530';g.fill();g.stroke();g.fillStyle='#ff7a8a';ell(x,my+mh*.8,mw*.26,mh*.32);g.fill();}
+}
+function wrap(text,maxW,size){g.font=`700 ${size}px ${FONT}`;const words=text.split(/\s+/),out=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(g.measureText(t).width<=maxW||!cur)cur=t;else{out.push(cur);cur=w;}}if(cur)out.push(cur);return out;}
+function bubble(text,tx,ty,top,bot){
+  let size=40,lines;for(;size>=24;size-=4){lines=wrap(text,560,size);if(lines.length<=4||size<=24)break;}
+  if(lines.length>6)lines=[...lines.slice(0,5),lines.slice(5).join(' ')];
+  g.font=`700 ${size}px ${FONT}`;const lh=size*1.18,bw=Math.min(640,Math.max(...lines.map(l=>g.measureText(l).width))+56),bh=lines.length*lh+40;
+  const bx=Math.max(40,Math.min(W-40-bw,tx-bw/2)),by=Math.max(top,Math.min(bot-bh-40,ty-bh-46));
+  g.fillStyle='rgba(20,15,40,.18)';rr(bx+7,by+8,bw,bh,28);g.fill();
+  g.lineWidth=5;g.strokeStyle=INK;g.fillStyle='#fff';rr(bx,by,bw,bh,28);g.fill();g.stroke();
+  const ax=Math.max(bx+40,Math.min(bx+bw-40,tx));g.beginPath();g.moveTo(ax-18,by+bh-3);g.lineTo(tx,Math.min(ty-6,by+bh+38));g.lineTo(ax+18,by+bh-3);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#fff';g.fillRect(ax-15,by+bh-8,30,8);
+  g.fillStyle=INK;g.textAlign='center';g.textBaseline='middle';lines.forEach((l,i)=>g.fillText(l,bx+bw/2,by+20+lh*(i+.5)));
+}
+function card(title,sub,alpha){
+  g.globalAlpha=alpha;g.fillStyle='rgba(31,27,46,.88)';g.fillRect(0,0,W,H);g.globalAlpha=1;g.globalAlpha=alpha;
+  g.fillStyle='#ff6b3d';rr(60,440,600,380,36);g.fill();g.lineWidth=6;g.strokeStyle='#fff';g.stroke();
+  const ls=wrap(title,520,64);g.font=`800 64px ${FONT}`;g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+  const y0=630-(ls.length-1)*36-24;ls.slice(0,4).forEach((l,i)=>g.fillText(l,W/2,y0+i*72));
+  g.font=`600 28px ${FONT}`;g.fillStyle='#ffe9d6';sub.forEach((s,i)=>g.fillText(s,W/2,760+i*36-(sub.length-1)*18));g.globalAlpha=1;
+}
+function drawFrame(m,T){
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);drawScene(m.scene,T);
+  const at=T-INTRO,pos=layout(m),cur=m.timeline.find(l=>at>=l.start&&at<l.end),f=Math.floor(at*FPS);
+  let shown=cur;if(!shown&&at>0){const prev=m.timeline.filter(l=>l.end<=at).pop(),nx=m.timeline.find(l=>l.start>at);if(prev&&(!nx||nx.start-prev.end<1.2)&&at-prev.end<0.9)shown=prev;}
+  for(const sp of m.speakers){const p=pos[sp],talk=!!cur&&cur.speaker===sp,mouth=talk&&f>=0&&f<m.env.length?m.env[f]:0,lookTo=cur&&cur.speaker!==sp?Math.sign(pos[cur.speaker].x-p.x):0;
+    drawCritter(m.cast[sp],p.x,p.y,p.s,mouth,talk,T,lookTo,m.phase+sp.charCodeAt(0));
+    g.font=`700 ${Math.round(Math.max(22,p.s*.2))}px ${FONT}`;const nw=g.measureText(m.cast[sp].name).width+28;g.fillStyle='rgba(31,27,46,.75)';rr(p.x-nw/2,p.y+18,nw,36,18);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(m.cast[sp].name,p.x,p.y+37);}
+  if(m.scene==='phone'&&T>0){const secs=Math.max(0,Math.floor(at));g.font=`700 26px ${FONT}`;const lbl=`on call  ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`,lw=g.measureText(lbl).width+40;g.fillStyle=INK;rr(W/2-lw/2,618,lw,44,22);g.fill();g.fillStyle='#7dffb2';g.textAlign='center';g.textBaseline='middle';g.fillText(lbl,W/2,641);}
+  else{g.font=`700 26px ${FONT}`;const t=m.title.length>34?m.title.slice(0,33)+'…':m.title,tw=g.measureText(t).width+40;g.fillStyle='rgba(31,27,46,.78)';rr(W/2-tw/2,40,tw,48,24);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,W/2,65);}
+  if(shown&&at>=0&&at<m.audioDur+0.4){const p=pos[shown.speaker];bubble(shown.caption,p.x,p.y-p.s*2.1,p.top+(m.scene==='phone'?0:70),p.y-p.s*1.9);}
+  if(T<INTRO)card(m.title,['a Kissa cartoon','names changed · AI voices'],T<INTRO-0.45?1:Math.max(0,(INTRO-T)/0.45));
+  const oT=T-(INTRO+m.audioDur);if(oT>0)card("That's the kissa.",['Names changed. Voices are AI.','Everyone in it said yes.'],Math.min(1,oT/0.4));
+}
+
+/* ---------- playback & export ---------- */
+function stopPlay(){if(S.playing){try{S.playing.src.stop();}catch(e){}cancelAnimationFrame(S.playing.raf);S.playing=null;$('#playBtn').textContent='Play';}}
+function play(m,dest){
+  stopPlay();const ac=AC(),src=ac.createBufferSource();src.buffer=m.buffer;src.connect(ac.destination);if(dest)src.connect(dest);
+  const t0=ac.currentTime+0.05;src.start(t0+INTRO);
+  return new Promise(res=>{const st={src,raf:0,res};S.playing=st;
+    const tick=()=>{const T=ac.currentTime-t0;drawFrame(m,Math.max(0,T));if(T>=m.total){S.playing=null;$('#playBtn').textContent='Play';res();return;}st.raf=requestAnimationFrame(tick);};tick();});
+}
+$('#playBtn').onclick=()=>{if(!S.movie)return;if(S.playing){stopPlay();return;}$('#playBtn').textContent='Stop';play(S.movie);};
+$('#approve').onchange=e=>{$('#exportBtn').disabled=!e.target.checked;};
+$('#exportBtn').onclick=async()=>{
+  const m=S.movie;if(!m||!window.MediaRecorder||!cv.captureStream){$('#exportHint').textContent='This browser cannot record video. Try Chrome or Safari.';return;}
+  const mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  const ac=AC(),dest=ac.createMediaStreamDestination(),stream=cv.captureStream(30);stream.addTrack(dest.stream.getAudioTracks()[0]);
+  const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:3e6}:{}),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  const done=new Promise(r=>rec.onstop=r);
+  $('#exportBtn').disabled=true;$('#playBtn').disabled=true;$('#exportHint').textContent=`Recording… keep this tab open (${Math.ceil(m.total)} s)`;
+  rec.start(250);await play(m,dest);await sleep(150);rec.stop();await done;
+  const type=(mime||'video/webm').split(';')[0],ext=type.includes('mp4')?'mp4':'webm',blob=new Blob(chunks,{type});
+  const name=`kissa-${m.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'cartoon'}.${ext}`;
+  if(S.video)URL.revokeObjectURL(S.video.url);S.video={blob,name,url:URL.createObjectURL(blob)};
+  $('#outVid').src=S.video.url;$('#saveLink').href=S.video.url;$('#saveLink').download=name;$('#outBox').classList.remove('hidden');
+  $('#shareBtn').classList.toggle('hidden',!(navigator.canShare&&navigator.canShare({files:[new File([blob],name,{type})]})));
+  $('#exportHint').textContent=`Done: ${(blob.size/1e6).toFixed(1)} MB ${ext.toUpperCase()}.`;$('#exportBtn').disabled=false;$('#playBtn').disabled=false;
+};
+$('#shareBtn').onclick=async()=>{if(!S.video)return;const f=new File([S.video.blob],S.video.name,{type:S.video.blob.type});try{await navigator.share({files:[f],title:S.movie.title,text:'A Kissa cartoon: names changed, voices are AI.'});}catch(e){}};
+
+/* ---------- script editor ---------- */
+function renderScript(){
+  const sc=S.script;$('#epTitle').value=sc.title;$('#sceneSel').value=sc.scene;
+  $('#flagNote').innerHTML=sc.flagged.length?`<div class="err">Kissa found and swapped a name from your list in ${sc.flagged.length} line${sc.flagged.length>1?'s':''} (marked). Check them.</div>`:'';
+  const box=$('#lines');box.innerHTML='';
+  sc.lines.forEach((l,i)=>{const c=S.cast[l.speaker],row=document.createElement('div');row.className='ln';
+    const av=document.createElement('div');const dot=document.createElement('canvas');dot.width=88;dot.height=88;dot.style.cssText='width:44px;height:44px';
+    paintAvatar(dot,c);av.appendChild(dot);const who=document.createElement('div');who.className='who';who.textContent=c.name;av.appendChild(who);
+    const ta=document.createElement('textarea');ta.value=l.caption;ta.setAttribute('aria-label',`Line ${i+1}`);if(sc.flagged.includes(i))ta.style.borderColor='#ff3d5a';
+    const fit=()=>{ta.style.height='auto';ta.style.height=(ta.scrollHeight+4)+'px';};
+    ta.oninput=()=>{l.caption=ta.value;l.say=ta.value;fit();};requestAnimationFrame(fit);
+    const x=document.createElement('button');x.className='x';x.type='button';x.textContent='✕';x.setAttribute('aria-label',`Delete line ${i+1}`);
+    x.onclick=()=>{sc.lines.splice(i,1);sc.flagged=sc.flagged.filter(f=>f!==i).map(f=>f>i?f-1:f);renderScript();};
+    row.append(av,ta,x);box.appendChild(row);});
+}
+function paintAvatar(k,c){const real=g;g=k.getContext('2d');try{drawCritter(c,44,84,34,0,false,0,0,1);}finally{g=real;}}
+$('#shuffleBtn').onclick=()=>{S.cast=shuffleCast(S.script);renderScript();};
+$('#epTitle').oninput=e=>{S.script.title=e.target.value||'Untitled episode';};
+$('#sceneSel').onchange=e=>{S.script.scene=e.target.value;};
+$('#scriptBack').onclick=()=>{S.script=null;show('vHome');};
+$('#editBtn').onclick=()=>{stopPlay();setRadio('voice2',S.mode||'babble');show('vScript');renderScript();};
+$('#animateBtn').onclick=()=>{if(!S.script.lines.length)return;S.mode=radio('voice2');animate();};
+
+/* ---------- pipeline runner ---------- */
+function stepsUI(names){const ul=$('#steps');ul.innerHTML='';names.forEach(n=>{const li=document.createElement('li');li.className='wait';li.innerHTML='<i></i><span></span>';li.lastChild.textContent=n;ul.appendChild(li);});$('#workErr').innerHTML='';$('#workBack').classList.add('hidden');
+  return {set(i,st,label){const li=ul.children[i];li.className=st;if(label)li.lastChild.textContent=label;},fail(i,msg){this.set(i,'err');const d=document.createElement('div');d.className='err';d.textContent=msg;$('#workErr').appendChild(d);$('#workBack').classList.remove('hidden');}};}
+$('#workBack').onclick=()=>show(S.script?'vScript':'vHome');
+async function run(){
+  AC();show('vWork');const ui=stepsUI(['Preparing audio','Writing the anonymous script','Deleting the recording from memory']);
+  let i=0;
+  try{
+    ui.set(0,'doing');const {wav}=await prepAudio(S.audio);ui.set(0,'done');
+    i=1;ui.set(1,'doing');const sc=await makeScript(wav);ui.set(1,'done');
+    i=2;ui.set(2,'doing');S.audio=null;$('#gotAudio').textContent='';refreshHome();ui.set(2,'done');
+    S.script=sc;S.cast=shuffleCast(sc);setRadio('voice2',radio('voice'));renderScript();show('vScript');
+  }catch(e){console.error(e);ui.fail(i,friendly(e,'the script'));}
+}
+async function animate(){
+  show('vWork');const ui=stepsUI([S.mode==='ai'?'Recording AI voices':'Making babble voices','Animating']);
+  try{
+    ui.set(0,'doing');S.movie=await buildMovie(S.script,S.mode,l=>ui.set(0,'doing',l));ui.set(0,'done');
+    ui.set(1,'doing');try{await document.fonts.load(`700 40px ${FONT}`);}catch(e){}ui.set(1,'done');
+    $('#movieTitle').textContent=S.movie.title;$('#approve').checked=false;$('#exportBtn').disabled=true;$('#outBox').classList.add('hidden');$('#exportHint').textContent='';
+    show('vMovie');drawFrame(S.movie,INTRO+Math.min(0.5,S.movie.timeline[0].start+0.3));
+  }catch(e){console.error(e);ui.fail(0,friendly(e,'the voices'));}
+}
+
+/* ---------- home: consent, recording, upload ---------- */
+let mr=null,mrStream=null,mrChunks=[],mrT0=0,mrTimer=0,lvl=null;
+function refreshHome(){
+  const ok=$('#consent').checked;$('#recBtn').disabled=!ok;$('#fileIn').disabled=!ok;$('#fileLbl').style.opacity=ok?1:.4;
+  if(!mr)$('#recHint').textContent=ok?'Tap to record. Put the phone in the middle.':'Tick the consent box first.';
+  const has=!!S.audio,key=!!getKey(),ai=radio('voice')==='ai';
+  $('#makeBtn').disabled=!(ok&&has&&key);
+  $('#makeHint').textContent=!key?'Add your free Gemini key in Settings. The demo works without one.':!has?'Record or upload the chat first.':ai?'AI voices use Google\'s free TTS quota, about 10 requests a day.':'Babble voices are free and unlimited.';
+}
+['consent'].forEach(id=>$('#'+id).onchange=refreshHome);
+document.querySelectorAll('input[name=voice],input[name=ppl]').forEach(r=>r.onchange=refreshHome);
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+async function startRec(){
+  try{mrStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});}
+  catch(e){$('#recHint').textContent='Microphone blocked. Allow it in your browser settings, or upload a file.';return;}
+  const mime=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+  mr=new MediaRecorder(mrStream,mime?{mimeType:mime}:{});mrChunks=[];mr.ondataavailable=e=>{if(e.data.size)mrChunks.push(e.data);};
+  mr.onstop=()=>{S.audio=new Blob(mrChunks,{type:mr.mimeType||mime||'audio/webm'});mrChunks=[];mrStream.getTracks().forEach(t=>t.stop());mr=null;clearInterval(mrTimer);
+    $('#recBtn').classList.remove('on');$('#recBtn').setAttribute('aria-label','Start recording');$('#gotAudio').textContent=`Got ${fmt((Date.now()-mrT0)/1000)} of chat.`;$('#recLevel').style.width='0';refreshHome();};
+  const ac=AC(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(mrStream).connect(an);const buf=new Uint8Array(an.fftSize);
+  mr.start(1000);mrT0=Date.now();$('#recBtn').classList.add('on');$('#recBtn').setAttribute('aria-label','Stop recording');$('#recHint').textContent='Recording… tap to stop.';
+  mrTimer=setInterval(()=>{const s=(Date.now()-mrT0)/1000;$('#recTime').textContent=fmt(s);an.getByteTimeDomainData(buf);let p=0;for(const v of buf)p=Math.max(p,Math.abs(v-128));$('#recLevel').style.width=Math.min(100,p/90*100)+'%';if(s>=900)mr.stop();},200);
+}
+$('#recBtn').onclick=()=>{AC();if(mr)mr.stop();else startRec();};
+$('#fileIn').onchange=e=>{const f=e.target.files[0];if(!f)return;S.audio=f;$('#gotAudio').textContent=`Got "${f.name.slice(0,40)}".`;e.target.value='';refreshHome();};
+$('#makeBtn').onclick=run;
+
+/* ---------- demo (no key, no recording) ---------- */
+const DEMO={title:'The Great Biryani Betrayal',scene:'room',flagged:[],lines:[
+ {speaker:'A',say:'यार, who finished the biryani? I literally labeled it.',caption:'Yaar, who finished the biryani? I literally labeled it.',style:'betrayed, dramatic'},
+ {speaker:'B',say:'Labeled? You wrote "maybe mine" on a sticky note.',caption:'Labeled? You wrote "maybe mine" on a sticky note.',style:'deadpan'},
+ {speaker:'A',say:'<sigh> Maybe mine means MINE, bro.',caption:'Maybe mine means MINE, bro.',style:'exasperated'},
+ {speaker:'C',say:'Technically, "maybe" is a legal loophole.',caption:'Technically, "maybe" is a legal loophole.',style:'smug, slow'},
+ {speaker:'B',say:'<laugh> See! Even the lawyer agrees.',caption:'See! Even the lawyer agrees.',style:'delighted'},
+ {speaker:'A',say:'वो lawyer नहीं है, he lost an argument with the microwave.',caption:'Woh lawyer nahi hai, he lost an argument with the microwave.',style:'outraged, fast'},
+ {speaker:'C',say:'That microwave had a point.',caption:'That microwave had a point.',style:'calm, wise'},
+ {speaker:'A',say:'New rule. Everything in that fridge is mine until proven otherwise.',caption:'New rule. Everything in that fridge is mine until proven otherwise.',style:'announcing, firm'},
+ {speaker:'B',say:'Then who ate your dahi yesterday?',caption:'Then who ate your dahi yesterday?',style:'innocent'},
+ {speaker:'A',say:'<gasp> That was YOU?',caption:'That was YOU?',style:'shocked'},
+ {speaker:'B',say:'Maybe mine.',caption:'Maybe mine.',style:'whispering, sly'}]};
+$('#demoBtn').onclick=()=>{AC();S.script=JSON.parse(JSON.stringify(DEMO));S.cast=shuffleCast(S.script);setRadio('voice2',getKey()?radio('voice'):'babble');renderScript();show('vScript');};
+
+refreshHome();
+if(!getKey())setTimeout(()=>{$('#makeHint').textContent='Tip: press "Try a demo" to see it work right now.';},0);
+window.__kissa={S,drawFrame,buildMovie,voicesBabble,splitByGaps,cleanScript,shuffleCast,DEMO,INTRO};
+}
+</script>
+</body>
+</html>
