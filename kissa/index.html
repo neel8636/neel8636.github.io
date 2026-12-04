@@ -117,7 +117,7 @@ a{color:var(--acc)}
         <div class="muted" id="recHint">Tick the consent box first.</div>
       </div>
     </div>
-    <p class="muted">Phone call? Record it with your phone's built-in call recorder (it tells the other person), then upload the file. Max 15 minutes.</p>
+    <p class="muted">On a phone call? iPhone blocks website microphones during calls, so this button records silence. Use the phone's built-in call recorder (it tells the other person), then upload the file. Max 15 minutes.</p>
     <div class="row">
       <label class="btn alt small" for="fileIn" id="fileLbl" style="display:inline-flex;align-items:center">Upload audio</label>
       <input type="file" id="fileIn" accept="audio/*,video/*" class="hidden" disabled>
@@ -127,6 +127,17 @@ a{color:var(--acc)}
 
   <div class="card">
     <h2>3. Make it fun</h2>
+    <label class="f">Transcribe</label>
+    <div class="seg">
+      <label><input type="radio" name="asr" value="local" checked><span>On this phone (free)</span></label>
+      <label><input type="radio" name="asr" value="gemini"><span>Gemini (better Hinglish)</span></label>
+    </div>
+    <p class="muted" id="asrHint" style="margin-top:-8px">Whisper runs on your phone: free, unlimited, and the audio never leaves the device. The first run downloads the speech model once.</p>
+    <label class="f" for="langSel">Main language</label>
+    <select id="langSel" style="width:auto;margin-bottom:12px">
+      <option value="auto">Mixed / auto-detect</option><option value="hi">Mostly Hindi</option>
+      <option value="en">Mostly English</option><option value="mr">Mostly Marathi</option>
+    </select>
     <label class="f">Voices</label>
     <div class="seg">
       <label><input type="radio" name="voice" value="ai" checked><span>AI voices</span></label>
@@ -213,7 +224,7 @@ a{color:var(--acc)}
   </div>
 </section>
 
-<footer>Kissa runs entirely in your browser. Audio goes only to Google's Gemini API using your own key, and the app keeps no copy.</footer>
+<footer>Kissa runs entirely in your browser. With on-phone transcription, your audio never leaves the device: only the text transcript goes to Gemini (with your key) to write the script. Kissa keeps no copy.</footer>
 </div>
 
 <dialog id="settings">
@@ -225,6 +236,11 @@ a{color:var(--acc)}
     <b>Privacy, honestly:</b> on Google's free tier, Google may use what you send, including the recording, to improve its products, and human reviewers may see it. For real conversations, turn on billing for the key's project. It costs a few cents per video, and paid use isn't used for training.
   </div>
   <div class="row"><button class="btn small teal" id="checkKey" type="button">Check key and pick models</button><span id="keyStatus" class="muted"></span></div>
+  <label class="f" for="asrSize">On-phone speech model</label>
+  <select id="asrSize">
+    <option value="base">Fast (Whisper base, ~80 MB, one-time download)</option>
+    <option value="small">Accurate (Whisper small, ~250 MB, needs a newer phone)</option>
+  </select>
   <label class="f" for="mScript">Script model</label>
   <select id="mScript"></select>
   <label class="f" for="mTts">Voice model</label>
@@ -267,7 +283,7 @@ function setRadio(n,v){const el=document.querySelector(`input[name=${n}][value="
 const getKey=()=>store.get('kissa.key')||'';
 const models=()=>({script:store.get('kissa.mScript')||'gemini-flash-latest',tts:store.get('kissa.mTts')||'gemini-3.1-flash-tts-preview'});
 function fillModelSelect(sel,list,cur){sel.innerHTML='';const ids=[...new Set([cur,...list].filter(Boolean))];for(const id of ids){const o=document.createElement('option');o.value=id;o.textContent=id;sel.appendChild(o);}sel.value=cur;}
-function openSettings(){$('#keyIn').value=getKey();const m=models();fillModelSelect($('#mScript'),[],m.script);fillModelSelect($('#mTts'),[],m.tts);$('#keyStatus').textContent='';$('#settings').showModal();}
+function openSettings(){$('#asrSize').value=store.get('kissa.asr')||'base';$('#keyIn').value=getKey();const m=models();fillModelSelect($('#mScript'),[],m.script);fillModelSelect($('#mTts'),[],m.tts);$('#keyStatus').textContent='';$('#settings').showModal();}
 const ver=id=>{const m=id.match(/gemini-(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):0;};
 function rank(id){return ver(id)*10-(/lite/.test(id)?3:0)-(/(preview|exp)/.test(id)?1:0)-(/\d{2}-\d{4}|-\d{3}$/.test(id)?.5:0);}
 async function checkKey(){
@@ -287,7 +303,7 @@ async function checkKey(){
 $('#openSettings').onclick=openSettings;
 $('#checkKey').onclick=checkKey;
 $('#closeSettings').onclick=()=>$('#settings').close();
-$('#saveSettings').onclick=()=>{const k=$('#keyIn').value.trim();if(k)store.set('kissa.key',k);store.set('kissa.mScript',$('#mScript').value);store.set('kissa.mTts',$('#mTts').value);$('#settings').close();refreshHome();};
+$('#saveSettings').onclick=()=>{store.set('kissa.asr',$('#asrSize').value);const k=$('#keyIn').value.trim();if(k)store.set('kissa.key',k);store.set('kissa.mScript',$('#mScript').value);store.set('kissa.mTts',$('#mTts').value);$('#settings').close();refreshHome();};
 $('#forgetKey').onclick=()=>{store.del('kissa.key');$('#keyIn').value='';$('#keyStatus').textContent='Key removed from this device.';refreshHome();};
 
 /* ---------- Gemini helpers ---------- */
@@ -333,16 +349,80 @@ function encodeWav(f32,sr){
   for(let i=0;i<f32.length;i++){const s=Math.max(-1,Math.min(1,f32[i]));v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true);}
   return b;
 }
-async function prepAudio(blob){
-  let dec;
-  try{dec=await AC().decodeAudioData(await blob.arrayBuffer());}
-  catch(e){throw new UserError("This file's audio couldn't be read. Try an MP3, M4A or WAV.");}
-  if(dec.duration<8)throw new UserError('That clip is under 8 seconds. Record a bit more chat.');
-  if(dec.duration>15*60+5)throw new UserError('That clip is over 15 minutes. Trim it and try again.');
-  const sr=16000,off=new OfflineAudioContext(1,Math.ceil(dec.duration*sr),sr);
+const CALL_MSG="The recording is empty or silent. If you were on a phone call, iPhone blocks website microphones during calls: record the call with the iPhone's call recorder, then upload that file.";
+async function resample16k(dec){
+  const sr=16000,off=new OfflineAudioContext(1,Math.max(1,Math.ceil(dec.duration*sr)),sr);
   const src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
-  const out=await off.startRendering();
-  return {wav:encodeWav(out.getChannelData(0),sr),dur:dec.duration};
+  return (await off.startRendering()).getChannelData(0).slice();
+}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s);});}
+let FF=null;
+/* fallback decoder for anything Safari/Chrome can't decode natively (ffmpeg.wasm, loaded only when needed) */
+async function ffmpegDecode(blob){
+  const base=new URL('vendor/ffmpeg/',location.href).href;
+  try{
+    if(!FF){if(!window.FFmpegWASM)await loadScript(base+'ffmpeg.js');const f=new FFmpegWASM.FFmpeg();await f.load({coreURL:base+'ffmpeg-core.js',wasmURL:base+'ffmpeg-core.wasm'});FF=f;}
+  }catch(e){throw new UserError('Could not load the audio converter. Check your connection and try again.');}
+  const ext=((blob.name||'').split('.').pop()||'bin').replace(/[^a-z0-9]/gi,'').slice(0,5)||'bin',inp='in.'+ext;
+  await FF.writeFile(inp,new Uint8Array(await blob.arrayBuffer()));
+  let code=1;try{code=await FF.exec(['-i',inp,'-vn','-ac','1','-ar','16000','-f','f32le','out.raw']);}catch(e){}
+  let data=null;if(code===0){try{data=await FF.readFile('out.raw');}catch(e){}}
+  FF.deleteFile(inp).catch(()=>{});FF.deleteFile('out.raw').catch(()=>{});
+  if(!data||data.byteLength<4)throw new UserError("This file's audio couldn't be read, even after converting. Export it again as M4A or MP3, or tell me what kind of file it is.");
+  return new Float32Array(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength-(data.byteLength%4)));
+}
+async function prepAudio(blob,onStep){
+  if(!blob||blob.size<2000)throw new UserError(CALL_MSG);
+  let f32;
+  try{f32=await resample16k(await AC().decodeAudioData(await blob.arrayBuffer()));}
+  catch(e){onStep&&onStep('Converting audio (one-time 32 MB download)');f32=await ffmpegDecode(blob);}
+  const dur=f32.length/16000;
+  let peak=0;for(let i=0;i<f32.length;i+=4)peak=Math.max(peak,Math.abs(f32[i]));
+  if(peak<0.004)throw new UserError(CALL_MSG);
+  if(dur<8)throw new UserError('That clip is under 8 seconds. Record a bit more chat.');
+  if(dur>15*60+5)throw new UserError('That clip is over 15 minutes. Trim it and try again.');
+  return {f32,dur};
+}
+
+/* ---------- on-device transcription: Whisper via transformers.js (free, audio stays on the phone) ---------- */
+let ASR=null,ASRid='';
+async function getASR(onP){
+  if(window.__kissaASR)return window.__kissaASR;
+  const id='onnx-community/whisper-'+(store.get('kissa.asr')||'base');
+  let gpu=false;try{gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter());}catch(e){}
+  if(ASR&&ASRid.startsWith(id))return ASR;
+  let T;try{T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2');}catch(e){throw new UserError('Could not load the speech engine. Check your connection and try again.');}
+  const prog={},cb=p=>{if(p&&p.status==='progress'&&p.total){prog[p.file]=[p.loaded,p.total];let l=0,t=0;for(const k in prog){l+=prog[k][0];t+=prog[k][1];}onP(l/t,t);}};
+  const mk=(device,dtype)=>T.pipeline('automatic-speech-recognition',id,{device,dtype,progress_callback:cb});
+  try{ASR=gpu?await mk('webgpu',{encoder_model:'fp32',decoder_model_merged:'q4'}):await mk('wasm','q8');}
+  catch(e){if(!gpu)throw new UserError('The speech model failed to load on this phone ('+(e.message||e)+'). Try the Fast model in Settings, or switch Transcribe to Gemini.');ASR=await mk('wasm','q8');gpu=false;}
+  ASRid=id+(gpu?':gpu':':wasm');return ASR;
+}
+function rmsOf(a){let s=0;for(let i=0;i<a.length;i+=2)s+=a[i]*a[i];return Math.sqrt(s/Math.max(1,a.length/2));}
+async function transcribe(f32,lang,onStep){
+  const asr=await getASR((f,t)=>onStep(`Downloading the speech model, one time only (${Math.round(f*100)}% of ${Math.max(1,Math.round(t/1e6))} MB)`));
+  const sr=16000,win=30*sr,segs=[];let pos=0;
+  while(pos<f32.length){
+    let end=Math.min(f32.length,pos+win);
+    if(end<f32.length){let best=end,bestE=Infinity;for(let s=end-6*sr;s<end-1600;s+=800){let e=0;for(let i=s;i<s+1600;i++)e+=f32[i]*f32[i];if(e<bestE){bestE=e;best=s+800;}}end=best;}
+    onStep(`Transcribing on your phone (${Math.min(99,Math.round(pos/f32.length*100))}%)`);
+    const chunk=f32.slice(pos,end);
+    if(rmsOf(chunk)>0.003){
+      const out=await asr(chunk,{return_timestamps:true,task:'transcribe',...(lang&&lang!=='auto'?{language:lang}:{})});
+      const cs=out&&out.chunks&&out.chunks.length?out.chunks:[{timestamp:[0,chunk.length/sr],text:(out&&out.text)||''}];
+      for(const c of cs){const t=String(c.text||'').trim();if(t)segs.push({t:pos/sr+((c.timestamp&&c.timestamp[0])||0),text:t});}
+    }
+    pos=end;
+  }
+  const clean=[];for(const s of segs){const k=s.text.toLowerCase();if(clean.slice(-3).filter(x=>x.text.toLowerCase()===k).length>=2)continue;clean.push(s);}
+  if(!clean.length)throw new UserError('No speech was found in the recording. Hold the phone closer, or try Transcribe: Gemini.');
+  return clean;
+}
+function scrubRegex(){
+  const names=($('#scrubNames').value||'').split(/[,;\n]/).map(x=>x.trim()).filter(x=>x.length>1);
+  if(!names.length)return null;
+  const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return new RegExp('(^|[^\\p{L}])('+names.map(esc).join('|')+')(?=$|[^\\p{L}])','giu');
 }
 
 /* ---------- step 1: audio → anonymous script ---------- */
@@ -351,8 +431,9 @@ const SCHEMA={type:'OBJECT',properties:{
   lines:{type:'ARRAY',items:{type:'OBJECT',properties:{
     speaker:{type:'STRING',enum:['A','B','C','D']},say:{type:'STRING'},caption:{type:'STRING'},style:{type:'STRING'}},
     required:['speaker','say','caption','style']}}},required:['title','scene','lines']};
-function scriptPrompt(ppl,secs,vibe){
-  return `You are the writer for "Kissa", an app that turns a consented recording of friends talking (in person or on a phone call) into a short, funny cartoon. The audio is attached. About ${ppl} people are in it.
+function scriptPrompt(ppl,secs,vibe,fromText){
+  const src=fromText?`Instead of audio, a rough transcript made by a small on-device speech model is attached. It has timestamps but NO speaker labels, and it may contain mis-heard or garbled words. Work out who is talking from context and turn-taking, fix obvious mishearings, and skip parts that make no sense. Words shown as [name] were removed on the user's phone. About ${ppl} people are in it.`:`The audio is attached. About ${ppl} people are in it.`;
+  return `You are the writer for "Kissa", an app that turns a consented recording of friends talking (in person or on a phone call) into a short, funny cartoon. ${src}
 
 Write a cartoon script from it. Follow every rule.
 
@@ -391,20 +472,24 @@ function cleanScript(raw){
   return {title:String(s.title||'Untitled episode').slice(0,60),scene:['room','park','night','phone'].includes(s.scene)?s.scene:'room',lines,flagged:[]};
 }
 function scrubLocal(sc){
-  const names=($('#scrubNames').value||'').split(/[,;\n]/).map(x=>x.trim()).filter(x=>x.length>1);
-  if(!names.length)return sc;
-  const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  const re=new RegExp('(^|[^\\p{L}])('+names.map(esc).join('|')+')(?=$|[^\\p{L}])','giu');
+  const re=scrubRegex();if(!re)return sc;
   sc.lines.forEach((l,i)=>{const a=l.caption,b=l.say;l.caption=a.replace(re,'$1yaar');l.say=b.replace(re,'$1yaar');if(a!==l.caption||b!==l.say)sc.flagged.push(i);});
   return sc;
 }
-async function makeScript(wav){
+async function makeScript(src){
   const ppl=+radio('ppl'),secs=+radio('len'),vibe=radio('vibe');
   let part,uploaded=null;
-  if(wav.byteLength<14e6)part={inlineData:{mimeType:'audio/wav',data:await toB64(wav)}};
-  else{uploaded=await uploadFile(wav);part={fileData:{mimeType:'audio/wav',fileUri:uploaded.uri}};}
+  if(src.transcript){
+    const re=scrubRegex(),fmtT=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+    let txt=src.transcript.map(s=>`[${fmtT(s.t)}] ${s.text}`).join('\n');if(re)txt=txt.replace(re,'$1[name]');
+    part={text:'TRANSCRIPT (no speaker labels):\n'+txt.slice(0,60000)};
+  }else{
+    const wav=src.wav;
+    if(wav.byteLength<14e6)part={inlineData:{mimeType:'audio/wav',data:await toB64(wav)}};
+    else{uploaded=await uploadFile(wav);part={fileData:{mimeType:'audio/wav',fileUri:uploaded.uri}};}
+  }
   let j;
-  try{j=await api(`/v1beta/models/${models().script}:generateContent`,{contents:[{role:'user',parts:[part,{text:scriptPrompt(ppl,secs,vibe)}]}],generationConfig:{responseMimeType:'application/json',responseSchema:SCHEMA,temperature:0.9}});}
+  try{j=await api(`/v1beta/models/${models().script}:generateContent`,{contents:[{role:'user',parts:[part,{text:scriptPrompt(ppl,secs,vibe,!!src.transcript)}]}],generationConfig:{responseMimeType:'application/json',responseSchema:SCHEMA,temperature:0.9}});}
   finally{if(uploaded)api('/v1beta/'+uploaded.name,null,'DELETE').catch(()=>{});}
   const c=j?.candidates?.[0];
   if(!c||/SAFETY|PROHIBITED|BLOCK/.test(c.finishReason||'')||j?.promptFeedback?.blockReason)throw new UserError("Google's safety filter blocked this clip. Try a different part of the conversation.");
@@ -694,14 +779,19 @@ function stepsUI(names){const ul=$('#steps');ul.innerHTML='';names.forEach(n=>{c
   return {set(i,st,label){const li=ul.children[i];li.className=st;if(label)li.lastChild.textContent=label;},fail(i,msg){this.set(i,'err');const d=document.createElement('div');d.className='err';d.textContent=msg;$('#workErr').appendChild(d);$('#workBack').classList.remove('hidden');}};}
 $('#workBack').onclick=()=>show(S.script?'vScript':'vHome');
 async function run(){
-  AC();show('vWork');const ui=stepsUI(['Preparing audio','Writing the anonymous script','Deleting the recording from memory']);
+  AC();show('vWork');const local=radio('asr')!=='gemini';
+  const ui=stepsUI(['Preparing audio',local?'Transcribing on your phone (free)':'Sending audio to Gemini','Writing the anonymous script','Deleting the recording from memory']);
   let i=0;
   try{
-    ui.set(0,'doing');const {wav}=await prepAudio(S.audio);ui.set(0,'done');
-    i=1;ui.set(1,'doing');const sc=await makeScript(wav);ui.set(1,'done');
-    i=2;ui.set(2,'doing');S.audio=null;$('#gotAudio').textContent='';refreshHome();ui.set(2,'done');
+    ui.set(0,'doing');let {f32}=await prepAudio(S.audio,l=>ui.set(0,'doing',l));ui.set(0,'done','Preparing audio');
+    i=1;ui.set(1,'doing');let src;
+    if(local)src={transcript:await transcribe(f32,$('#langSel').value,l=>ui.set(1,'doing',l))};
+    else src={wav:encodeWav(f32,16000)};
+    f32=null;ui.set(1,'done',local?'Transcribed on your phone':'Audio sent to Gemini');
+    i=2;ui.set(2,'doing');const sc=await makeScript(src);src=null;ui.set(2,'done');
+    i=3;ui.set(3,'doing');S.audio=null;$('#gotAudio').textContent='';refreshHome();ui.set(3,'done');
     S.script=sc;S.cast=shuffleCast(sc);setRadio('voice2',radio('voice'));renderScript();show('vScript');
-  }catch(e){console.error(e);ui.fail(i,friendly(e,'the script'));}
+  }catch(e){if(!(e instanceof UserError))console.error(e);ui.fail(i,friendly(e,'the script'));}
 }
 async function animate(){
   show('vWork');const ui=stepsUI([S.mode==='ai'?'Recording AI voices':'Making babble voices','Animating']);
@@ -714,7 +804,10 @@ async function animate(){
 }
 
 /* ---------- home: consent, recording, upload ---------- */
-let mr=null,mrStream=null,mrChunks=[],mrT0=0,mrTimer=0,lvl=null;
+let mr=null,mrStream=null,mrChunks=[],mrT0=0,mrTimer=0,peakSeen=0;
+setRadio('asr',store.get('kissa.asrMode')||'local');$('#langSel').value=store.get('kissa.lang')||'auto';
+document.querySelectorAll('input[name=asr]').forEach(r=>r.addEventListener('change',()=>store.set('kissa.asrMode',radio('asr'))));
+$('#langSel').onchange=()=>store.set('kissa.lang',$('#langSel').value);
 function refreshHome(){
   const ok=$('#consent').checked;$('#recBtn').disabled=!ok;$('#fileIn').disabled=!ok;$('#fileLbl').style.opacity=ok?1:.4;
   if(!mr)$('#recHint').textContent=ok?'Tap to record. Put the phone in the middle.':'Tick the consent box first.';
@@ -730,11 +823,14 @@ async function startRec(){
   catch(e){$('#recHint').textContent='Microphone blocked. Allow it in your browser settings, or upload a file.';return;}
   const mime=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
   mr=new MediaRecorder(mrStream,mime?{mimeType:mime}:{});mrChunks=[];mr.ondataavailable=e=>{if(e.data.size)mrChunks.push(e.data);};
-  mr.onstop=()=>{S.audio=new Blob(mrChunks,{type:mr.mimeType||mime||'audio/webm'});mrChunks=[];mrStream.getTracks().forEach(t=>t.stop());mr=null;clearInterval(mrTimer);
-    $('#recBtn').classList.remove('on');$('#recBtn').setAttribute('aria-label','Start recording');$('#gotAudio').textContent=`Got ${fmt((Date.now()-mrT0)/1000)} of chat.`;$('#recLevel').style.width='0';refreshHome();};
+  mr.onstop=()=>{const b=new Blob(mrChunks,{type:mr.mimeType||mime||'audio/webm'});mrChunks=[];mrStream.getTracks().forEach(t=>t.stop());mr=null;clearInterval(mrTimer);
+    $('#recBtn').classList.remove('on');$('#recBtn').setAttribute('aria-label','Start recording');$('#recLevel').style.width='0';
+    if(b.size<2000||peakSeen<4){S.audio=null;$('#gotAudio').textContent='';$('#recHint').textContent=CALL_MSG;}
+    else{S.audio=b;$('#gotAudio').textContent=`Got ${fmt((Date.now()-mrT0)/1000)} of chat.`;}
+    refreshHome();if(!S.audio)$('#recHint').textContent=CALL_MSG;};
   const ac=AC(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(mrStream).connect(an);const buf=new Uint8Array(an.fftSize);
-  mr.start(1000);mrT0=Date.now();$('#recBtn').classList.add('on');$('#recBtn').setAttribute('aria-label','Stop recording');$('#recHint').textContent='Recording… tap to stop.';
-  mrTimer=setInterval(()=>{const s=(Date.now()-mrT0)/1000;$('#recTime').textContent=fmt(s);an.getByteTimeDomainData(buf);let p=0;for(const v of buf)p=Math.max(p,Math.abs(v-128));$('#recLevel').style.width=Math.min(100,p/90*100)+'%';if(s>=900)mr.stop();},200);
+  peakSeen=0;mr.start(1000);mrT0=Date.now();$('#recBtn').classList.add('on');$('#recBtn').setAttribute('aria-label','Stop recording');$('#recHint').textContent='Recording… tap to stop.';
+  mrTimer=setInterval(()=>{const s=(Date.now()-mrT0)/1000;$('#recTime').textContent=fmt(s);an.getByteTimeDomainData(buf);let p=0;for(const v of buf)p=Math.max(p,Math.abs(v-128));peakSeen=Math.max(peakSeen,p);$('#recLevel').style.width=Math.min(100,p/90*100)+'%';if(s>=900)mr.stop();},200);
 }
 $('#recBtn').onclick=()=>{AC();if(mr)mr.stop();else startRec();};
 $('#fileIn').onchange=e=>{const f=e.target.files[0];if(!f)return;S.audio=f;$('#gotAudio').textContent=`Got "${f.name.slice(0,40)}".`;e.target.value='';refreshHome();};

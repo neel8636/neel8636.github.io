@@ -21,8 +21,15 @@ It has to be served over https (GitHub Pages does that); the microphone won't wo
 - AI voices: Google's free TTS quota is about **10 requests a day per project**. One 2-person cartoon uses 1 request; 3–4 people use 2–3 (Gemini voices at most 2 speakers per request).
 - When that runs out, switch to **Babble** voices. They're free, unlimited, offline, and the most anonymous option.
 
+## Transcription (default: on the phone, free)
+- **On this phone (default):** Whisper runs in the browser (transformers.js). It's free, unlimited, and the audio never leaves the phone. The first run downloads the model once: about 80 MB for Fast, about 250 MB for Accurate (Settings). After that it's cached. Only the text transcript goes to Gemini to write the script, which uses very few tokens.
+- **Gemini (better Hinglish):** sends the audio to Gemini instead. It's more accurate on mixed-language speech and figures out who is talking from the voices, but it uses audio tokens.
+- Whisper on a phone is weaker on Hinglish than Gemini, and it doesn't tell speakers apart (the script writer infers turns from context). Setting **Main language** helps a lot.
+- Formats Safari can't read are converted on the phone with ffmpeg.wasm (a one-time 32 MB download, in `vendor/ffmpeg`).
+
 ## Privacy, straight
-- The raw recording goes to Google once, to write the script, and is then dropped from the phone's memory. Kissa never saves it, and no transcript is kept.
+- In on-phone mode the audio never leaves the device; in Gemini mode it's sent once. Either way it's dropped from memory once the script is written. Kissa never saves the recording or the transcript.
+- Names in your "double-check" list are replaced with [name] on the phone before the transcript is sent.
 - No speaker labels exist anywhere. Turns are tracked only as A/B/C/D inside the running page, and characters are shuffled each time.
 - **Free tier:** Google may use what you send to improve its products, and human reviewers may see it. Fine for testing with your own chats. **Before friends use it for real, turn on billing** for the key's Google Cloud project; paid use isn't used for training. It costs roughly a few cents per video.
 - The optional "names to double-check" list never leaves the phone. It catches names the AI missed.
