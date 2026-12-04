@@ -29,7 +29,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 .btn.teal{background:var(--acc2)}
 .btn.small{font-size:15px;padding:9px 14px;min-height:40px;box-shadow:2px 2px 0 var(--line)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:disabled,.btn.dim{opacity:.45}.btn:disabled{cursor:not-allowed}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
 .seg label{position:relative}
@@ -156,7 +156,7 @@ a{color:var(--acc)}
       <label><input type="radio" name="vibe" value="drama"><span>Full drama</span></label>
     </div>
     <div class="row">
-      <button class="btn" id="makeBtn" type="button" disabled>Make my cartoon</button>
+      <button class="btn dim" id="makeBtn" type="button">Make my cartoon</button>
       <button class="btn alt small" id="demoBtn" type="button">Try a demo</button>
     </div>
     <p class="muted" id="makeHint">Needs a recording and a Gemini key (Settings). The demo needs neither.</p>
@@ -813,7 +813,7 @@ function refreshHome(){
   const ok=$('#consent').checked;$('#recBtn').disabled=!ok;$('#fileIn').disabled=!ok;$('#fileLbl').style.opacity=ok?1:.4;
   if(!mr)$('#recHint').textContent=ok?'Tap to record. Put the phone in the middle.':'Tick the consent box first.';
   const has=!!S.audio,key=!!getKey(),ai=radio('voice')==='ai';
-  $('#makeBtn').disabled=!(ok&&has&&key);
+  $('#makeBtn').classList.toggle('dim',!(ok&&has&&key));
   $('#makeHint').textContent=!key?'Add your free Gemini key in Settings. The demo works without one.':!has?'Record or upload the chat first.':ai?'AI voices use Google\'s free TTS quota, about 10 requests a day.':'Babble voices are free and unlimited.';
 }
 ['consent'].forEach(id=>$('#'+id).onchange=refreshHome);
@@ -835,7 +835,13 @@ async function startRec(){
 }
 $('#recBtn').onclick=()=>{AC();if(mr)mr.stop();else startRec();};
 $('#fileIn').onchange=e=>{const f=e.target.files[0];if(!f)return;S.audio=f;$('#gotAudio').textContent=`Got "${f.name.slice(0,40)}".`;e.target.value='';refreshHome();};
-$('#makeBtn').onclick=run;
+function nudge(el,msg){el.scrollIntoView({behavior:'smooth',block:'center'});el.animate&&el.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:350,iterations:2});if(msg)$('#makeHint').textContent=msg;}
+$('#makeBtn').onclick=()=>{
+  if(!$('#consent').checked)return nudge($('#consent').closest('.check'),'Tick the consent box first (step 1).');
+  if(!S.audio)return nudge($('#captureCard'),'Record or upload the chat first (step 2).');
+  if(!getKey()){$('#makeHint').textContent='Add your free Gemini key first.';return openSettings();}
+  run();
+};
 
 /* ---------- demo (no key, no recording) ---------- */
 const DEMO={title:'The Great Biryani Betrayal',scene:'room',flagged:[],lines:[
