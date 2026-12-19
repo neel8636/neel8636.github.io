@@ -1,1071 +1,233 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neel Arvind Desai — Supply Chain & Logistics Packaging Engineer</title>
-<meta name="description" content="Neel Arvind Desai — logistics engineer at Volvo Group, Mack Trucks. I run supplier packaging and material flow, and build the tools behind them. PhD research on AI in supply chains.">
+<title>Neel Arvind Desai · PFEP Logistics Engineer</title>
+<meta name="description" content="PFEP Logistics Engineer at Mack Trucks (Volvo Group). I cut cab line shortages from 15% to 10% and built an ASN validator approved for Volvo Group rollout.">
 <link rel="canonical" href="https://neel8636.github.io/">
-<meta name="theme-color" content="#F7F2E9">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://neel8636.github.io/">
-<meta property="og:title" content="Neel Arvind Desai — Supply Chain & Logistics Packaging Engineer">
-<meta property="og:description" content="Neel Arvind Desai — logistics engineer at Volvo Group, Mack Trucks. I run supplier packaging and material flow, and build the tools behind them. PhD research on AI in supply chains.">
-<meta property="og:image" content="https://neel8636.github.io/assets/img/og-preview.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Neel Arvind Desai — Supply Chain & Logistics Packaging Engineer">
-<meta name="twitter:description" content="Neel Arvind Desai — logistics engineer at Volvo Group, Mack Trucks. I run supplier packaging and material flow, and build the tools behind them. PhD research on AI in supply chains.">
-<meta name="twitter:image" content="https://neel8636.github.io/assets/img/og-preview.png">
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/instrument-sans.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="./assets/fonts/newsreader-latin.woff2" crossorigin>
-<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./assets/js/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./assets/js/react-dom.production.min.js"};</script>
+<meta property="og:title" content="Neel Arvind Desai · PFEP Logistics Engineer">
+<meta property="og:description" content="I find material-flow problems in a truck plant and build the tools that fix them. Follow one tote through receiving, inspection and line side at Mack Trucks.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Neel Arvind Desai · PFEP Logistics Engineer">
+<meta name="twitter:description" content="I find material-flow problems in a truck plant and build the tools that fix them.">
+<meta name="claude:search" content="Portfolio site for Neel Arvind Desai, PFEP Logistics Engineer at Mack Trucks (Volvo Group). It opens with a scroll-driven 3D film: one grey tote travels a plant route through eight stations (scan, receiving desk, vision station, line-side flow rack, mobile robot, smart shelf, inspection bench, shipping dock), each telling one part of his career, then lists his work, education and contact details. Gunmetal look with teal light. Also a personal website, resume site or career story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Additive mobile shim — the Claude Design template ships inline styles
-   only and dc-runtime mutates them at runtime, so we override rather than
-   rewrite. Attribute selectors on style="..." substrings + section ids
-   (#top #education #path #work #skills #contact #proj-*) hit every fixed
-   grid, fixed font-size, and fixed width by its exact desktop value.
-   !important throughout — inline styles win specificity otherwise.
-   Breakpoints: 1024 (tablet), 768 (phone), 480 (small phone). Nothing
-   in here fires above 1024, so desktop rendering is untouched.  */
-
-/* ============================================================
-   1024 — tablet: light collapse. 4-col grids to 2. Big paddings
-   trimmed. Chip cluster stays 4-track (still fits). ============ */
-@media (max-width: 1024px) {
-  [style*="grid-template-columns: repeat(4, 1fr)"] {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-  [style*="padding: 76px 32px 80px"],
-  [style*="padding: 60px 32px 56px"],
-  [style*="padding: 68px 32px 72px"],
-  [style*="padding: 76px 32px 40px"] {
-    padding-top: 60px !important;
-    padding-bottom: 60px !important;
-    padding-left: 24px !important;
-    padding-right: 24px !important;
-  }
-}
-
-/* ============================================================
-   768 — phone: every multi-column grid collapses to 1, hero
-   stacks, chip cluster to 2×n, fluid type, flex rows wrap. ==== */
-@media (max-width: 768px) {
-  /* Section wrappers — unfix the 1240px cap, tighten padding.        */
-  #top, #education, #path, #work, #skills, #contact,
-  [id^="proj-"],
-  [style*="max-width: 1240px"] {
-    max-width: 100% !important;
-    padding-left: 20px !important;
-    padding-right: 20px !important;
-    box-sizing: border-box !important;
-  }
-  [style*="padding: 76px 32px 80px"],
-  [style*="padding: 60px 32px 56px"],
-  [style*="padding: 68px 32px 72px"],
-  [style*="padding: 76px 32px 40px"] {
-    padding: 44px 20px 44px !important;
-  }
-
-  /* Hero grid → single column, centered. Photo above tagline. */
-  #top {
-    grid-template-columns: 1fr !important;
-    gap: 28px !important;
-    text-align: center !important;
-  }
-  #top img[alt="Portrait of Neel Arvind Desai"] {
-    width: min(220px, 55vw) !important;
-    height: auto !important;
-    aspect-ratio: 1 / 1 !important;
-    margin: 0 auto !important;
-  }
-
-  /* Every multi-column grid → 1fr. (23 declarations across the
-     template; nine unique patterns.) */
-  [style*="grid-template-columns: auto 1fr"],
-  [style*="grid-template-columns: 300px 1fr"],
-  [style*="grid-template-columns: 1.3fr 1fr"],
-  [style*="grid-template-columns: 1fr 1.3fr"],
-  [style*="grid-template-columns: 1.15fr 1fr"],
-  [style*="grid-template-columns: 1fr 1.15fr"],
-  [style*="grid-template-columns: repeat(2, 1fr)"],
-  [style*="grid-template-columns: repeat(3, 1fr)"],
-  [style*="grid-template-columns: repeat(4, 1fr)"] {
-    grid-template-columns: 1fr !important;
-    gap: 24px !important;
-  }
-  /* 4-track chip cluster (13 instances) → 2×n. */
-  [style*="grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr"] {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 12px !important;
-  }
-
-  /* Fluid type. Floors at ~32-36px per your target for the 60px hero. */
-  [style*="font-size: 60px"] { font-size: clamp(2rem,   8vw,  3.75rem)  !important; line-height: 1.15 !important; }
-  [style*="font-size: 44px"] { font-size: clamp(1.6rem, 6vw,  2.75rem)  !important; line-height: 1.2  !important; }
-  [style*="font-size: 42px"] { font-size: clamp(1.55rem,5.8vw,2.625rem) !important; line-height: 1.2  !important; }
-  [style*="font-size: 36px"] { font-size: clamp(1.4rem, 5vw,  2.25rem)  !important; }
-  [style*="font-size: 34px"] { font-size: clamp(1.3rem, 4.6vw,2.125rem) !important; }
-  [style*="font-size: 30px"] { font-size: clamp(1.2rem, 4.2vw,1.875rem) !important; }
-  [style*="font-size: 28px"] { font-size: clamp(1.15rem,3.9vw,1.75rem)  !important; }
-  [style*="font-size: 26px"] { font-size: clamp(1.1rem, 3.7vw,1.625rem) !important; }
-  [style*="font-size: 24px"] { font-size: clamp(1.05rem,3.4vw,1.5rem)   !important; }
-
-  /* Fixed pixel widths that would otherwise force horizontal scroll. */
-  [style*="width: 820px"], [style*="width: 700px"], [style*="width: 640px"],
-  [style*="width: 561px"], [style*="width: 300px"], [style*="width: 218px"] {
-    width: auto !important;
-    max-width: 100% !important;
-  }
-
-  /* Big gaps get smaller so column stacks don't feel airy. */
-  [style*="gap: 64px"] { gap: 28px !important; }
-  [style*="gap: 44px"] { gap: 22px !important; }
-  [style*="gap: 40px"] { gap: 22px !important; }
-
-  /* Every flex row without an explicit flex-wrap gets wrap enabled.
-     Wrap only fires when children exceed the container, so the
-     accordion header (thumb + text) stays horizontal at 390 while
-     nav/skill/footer rows wrap when they would otherwise overflow. */
-  [style*="display: flex"]:not([style*="flex-wrap"]) {
-    flex-wrap: wrap !important;
-  }
-
-  /* Nav bar: tighten the link cluster so all six items fit at 768. */
-  [data-screen-label="Nav"] > div {
-    padding: 12px 16px !important;
-    gap: 12px !important;
-    flex-wrap: nowrap !important;   /* keep name + links on one row */
-  }
-  [data-screen-label="Nav"] > div > div {
-    gap: 14px !important;
-    font-size: 13px !important;
-  }
-  [data-screen-label="Nav"] a[href="#top"] {
-    font-size: 18px !important;
-    white-space: nowrap !important;
-  }
-
-  html, body { overflow-x: hidden !important; }
-  img, svg   { max-width: 100% !important; }
-}
-
-/* ============================================================
-   480 — small phone: even tighter. Chip cluster to 1 col. Hide
-   the nav name — six links + button need every pixel. =========  */
-@media (max-width: 480px) {
-  [style*="grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr"] {
-    grid-template-columns: 1fr !important;
-    gap: 10px !important;
-  }
-  [data-screen-label="Nav"] a[href="#top"] {
-    display: none !important;
-  }
-  [data-screen-label="Nav"] > div {
-    justify-content: flex-end !important;
-  }
-  [style*="padding: 76px 32px 80px"],
-  [style*="padding: 60px 32px 56px"],
-  [style*="padding: 68px 32px 72px"],
-  [style*="padding: 76px 32px 40px"] {
-    padding: 36px 16px 36px !important;
-  }
-}
+/* One idea: Neel's career as one route through a plant. Forward leg is Mack Trucks; the return leg is how he got there. Text sits in a fixed zone on the left. Single gunmetal theme by choice. Type scale 13 / 16 / 20 / 32 / 64 / 104 on an 8 px grid. */
+:root{--gunmetal:#2B2F33;--deep:#1d2023;--ink:#F2F3F5;--body:#C9CDD2;--rule:#454a50;--teal:#C9B37E;--metal:#C9B37E;--sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--sc:20,23,26;--bar:29,32,35;--m:max(7vw,24px);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--gunmetal);color:var(--body);font:400 20px/1.5 var(--sans)}
+h1,h2,h3,p{margin:0}h2,h3{font-family:var(--sans);font-weight:600;line-height:1.05;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.lab{font:500 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--body)}
+a{color:var(--ink)}a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<script src="./assets/js/dc-runtime.js"></script>
 </head>
-<body>
-<x-dc>
-<helmet>
-<style>/* latin-ext */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("./assets/fonts/instrument-sans.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 400;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("./assets/fonts/instrument-sans-1.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("./assets/fonts/instrument-sans.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 500;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("./assets/fonts/instrument-sans-1.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("./assets/fonts/instrument-sans.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 600;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("./assets/fonts/instrument-sans-1.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("./assets/fonts/instrument-sans.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 700;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("./assets/fonts/instrument-sans-1.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 300;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-vietnamese.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 300;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 300;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-vietnamese.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-vietnamese.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin-ext.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-vietnamese-1.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin-ext-1.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin-1.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-vietnamese-1.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin-ext-1.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin-1.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-vietnamese-1.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin-ext-1.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("./assets/fonts/newsreader-latin-1.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/space-mono.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/space-mono-1.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/space-mono-2.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("./assets/fonts/space-mono-3.woff2") format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("./assets/fonts/space-mono-4.woff2") format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("./assets/fonts/space-mono-5.woff2") format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-</style>
-<script src="./assets/js/image-slot.js"></script>
+<body id="top">
 
 <style>
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: #F7F2E9; --accent: #C2683F; -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-decoration: none; }
-a:hover { opacity: 0.75; }
-@keyframes heroIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@keyframes reveal { from { opacity: 0.01; transform: translateY(36px); } to { opacity: 1; transform: none; } }
-@supports (animation-timeline: view()) {
-  [data-reveal] { animation: reveal both; animation-timeline: view(); animation-range: entry 5% entry 38%; }
-}
+.bar{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 32px;padding:8px var(--m);background:linear-gradient(rgba(var(--bar),.96),rgba(var(--bar),.82) 62%,rgba(var(--bar),0))}
+.bar a{font:400 16px/1 var(--sans);color:var(--ink);text-decoration:none;padding:16px 0;min-height:44px;display:inline-flex;align-items:center}
+.bar a:hover{text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:6px}
+.bar .me{font-weight:600;margin-right:16px}
+.bar .skip{color:var(--body)}
+#resume-note{position:fixed;z-index:5;top:64px;left:var(--m);font:400 16px/1.5 var(--sans);color:var(--ink);background:var(--deep);padding:8px 16px}
 </style>
-</helmet>
+<nav class="bar" aria-label="Site">
+  <a class="me" href="#top">Neel Arvind Desai</a>
+  <a href="#work">Work</a>
+  <a id="resume" href="Neel-Desai-Resume.pdf">Resume (PDF)</a>
+  <a href="#contact">Contact</a>
+  <a class="skip" href="#work">Skip the film</a>
 
-<div style="font-family: 'Instrument Sans', sans-serif; color: #2A241C; min-height: 100vh;">
+</nav>
+<script>/* One look: gunmetal ground, gold in type, teal in the scene. */
+window.__theme = { clear: 0x1d2023, wall: 0x343a40, floor: 1, hemi: 0.4, exp: 1, accent: 0x2AA7A1, accentCss: "#2AA7A1" };</script>
+<p id="resume-note" role="status" hidden>The resume PDF has not been added to this site yet.</p>
 
-  <!-- NAV -->
-  <div data-screen-label="Nav" style="position: sticky; top: 0; z-index: 60; background: rgba(247,242,233,0.88); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(42,36,28,0.08);">
-    <div style="max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px 32px;">
-      <a href="#top" sc-camel-on-click="{{ navTop }}" style="font-family: 'Newsreader', serif; font-size: 30px">Neel Arvind Desai</a>
-      <div style="display: flex; gap: 30px; font-size: 15px; color: #6A6052; align-items: center;">
-        <a href="#education" sc-camel-on-click="{{ navEducation }}">Education</a>
-        <a href="#path" sc-camel-on-click="{{ navPath }}">Path</a>
-        <a href="#work" sc-camel-on-click="{{ navWork }}">Work</a>
-        <a href="#skills" sc-camel-on-click="{{ navSkills }}">Skills</a>
-        <a href="#contact" sc-camel-on-click="{{ navContact }}">Contact</a>
-        <a href="assets/Neel-Desai-Resume.pdf" target="_blank" rel="noopener" style="border: 1.5px solid var(--accent); color: var(--accent); padding: 8px 18px; border-radius: 24px; font-weight: 600; font-size: 14px;">Résumé</a>
+<style>
+/* The film is one screen tall. Gestures step it between nine stops; see film.js. */
+html{overscroll-behavior-y:none}
+#film{position:relative;height:100vh}
+.stage{touch-action:none}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--deep)}
+#scene{display:block;width:100%;height:100%;transition:opacity .3s ease}
+/* The scene is darkened behind the text zone and at the frame edges; no panel. */
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 50%,rgba(var(--bar),0) 55%,rgba(var(--bar),.5))}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--bar),.9),rgba(var(--bar),.72) 30%,rgba(var(--bar),0) 58%);opacity:0;transition:opacity .4s ease}
+.stage.txt::after,.stage:has(.zone>.on)::after{opacity:1}
+/* Legibility: the scene is darkened under the whole text zone and each line carries a soft dark halo. No panel. */
+.stage::after{background:linear-gradient(90deg,rgba(var(--sc),.96),rgba(var(--sc),.96) 44.5%,rgba(var(--sc),.5) 51%,rgba(var(--sc),0) 60%)}
+.zone h1,.zone p{text-shadow:0 0 20px rgba(var(--sc),.95),0 0 6px rgba(var(--sc),.85)}
+.route a{color:var(--ink);text-shadow:0 0 8px rgba(var(--sc),.9)}
+.route{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:0 24px;padding:24px var(--m) 8px;background:linear-gradient(0deg,rgba(var(--sc),.92),rgba(var(--sc),.7) 55%,rgba(var(--sc),0))}
+.route a{font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--body);text-decoration:none;padding:16px 0;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.route a:hover,.route a[aria-current]{color:var(--ink)}
+.route a[aria-current]{border-bottom-color:var(--teal)}
+.zone{position:absolute;z-index:1;left:var(--m);top:0;bottom:0;width:min(36vw,540px);display:grid;grid-template-columns:minmax(0,1fr);align-content:center;pointer-events:none}
+.zone>*{grid-area:1/1;align-self:center;display:flex;flex-direction:column;gap:16px;opacity:0;transition:opacity .3s ease}
+.zone>.on{opacity:1}
+/* Each station reads like a resume entry: job title, then employer, place and dates, then what I did. */
+.role{font:600 32px/1.1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.org{font:500 14px/1.5 var(--mono);letter-spacing:.03em;color:var(--ink);margin-top:-8px;padding-bottom:16px;border-bottom:1px solid var(--metal)}
+.slot{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 8px;border:1px dashed var(--body);font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--body);white-space:nowrap;vertical-align:middle}
+.tile{display:inline-flex;align-items:center;justify-self:start;height:56px;padding:0 10px;background:#EEF0F2;border-radius:4px}
+.tile img{display:block;width:auto}
+.head{font:600 24px/1.15 var(--sans);letter-spacing:-.015em;color:var(--ink)}
+.det{font:400 18px/1.5 var(--sans);color:var(--ink);max-width:28em}
+#ident .det{font-size:20px}
+#scanmsg .lab{color:var(--ink)}
+.nb{white-space:nowrap}
+.cue{font:500 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-top:16px}
+#name{font:600 32px/1.05 var(--sans);letter-spacing:-.025em;color:var(--metal);transition:font-size .9s cubic-bezier(.4,0,.2,1)}
+#name.big{font-size:clamp(56px,6.5vw,104px)}
+#ident .det{transition:opacity .6s ease .3s}
+#name.big~.det,#name.big~.cue{opacity:0;transition-delay:0s}
+#ident .cue{transition:opacity .6s ease .3s}
+.no3d .stage{background:linear-gradient(120deg,var(--deep),var(--gunmetal))}
+@media (max-aspect-ratio:1/1){.nb{white-space:normal}.zone{align-content:start;padding-top:148px;width:calc(100vw - 2*var(--m))}.zone>*{align-self:start;gap:8px}#name.big{font-size:56px}.role{font-size:24px}.head{font-size:20px}.det,#ident .det{font-size:16px}.org{font-size:12px;padding-bottom:8px}.stage::after{background:linear-gradient(180deg,rgba(var(--sc),.96),rgba(var(--sc),.95) 56%,rgba(var(--sc),0) 72%)}.route{gap:0 16px}.route a{padding:8px 0;min-height:32px}}
+</style>
+<section id="film" aria-label="Film: my career as one route through a plant">
+  <div class="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="zone">
+      <div id="scanmsg" aria-hidden="true"><p class="lab">Scanning label ND-0001 …</p></div>
+      <div id="ident">
+        <h1 id="name">Neel Arvind Desai</h1>
+        <p class="det">PFEP Logistics Engineer, Mack Trucks (Volvo Group)</p>
+        <p class="det">I find material-flow problems in a truck plant and build the tools that fix them.</p>
+        <p class="cue">Scroll to follow one tote through my work</p>
       </div>
+      <div class="beat" id="b-1" aria-hidden="true"><p class="lab">Station 1 of 7 · Receiving</p><p class="role">Logistics Packaging Engineer</p><p class="org"><span class="nb">Mack Trucks (Volvo Group)</span> <span aria-hidden="true">·</span> <span class="nb">Macungie, PA</span> <span aria-hidden="true">·</span> <span class="nb">Jun 2025 – Jun 2026</span></p><p class="head">I built an ASN validator, approved for rollout.</p><p class="det">Written in Python. It checks supplier ship notices before receiving and flags duplicate IDs, quantity mismatches and missing part numbers.</p><p class="det">Approved for rollout across Volvo Group. I built it while owning packaging compliance for 1,000+ suppliers across four receiving sites.</p></div>
+      <div class="beat" id="b-2" aria-hidden="true"><p class="lab">Station 2 of 7 · Inspection</p><p class="role">Logistics Packaging Engineer</p><p class="org"><span class="nb">Mack Trucks (Volvo Group)</span> <span aria-hidden="true">·</span> <span class="nb">Macungie, PA</span> <span aria-hidden="true">·</span> <span class="nb">Jun 2025 – Jun 2026</span></p><p class="head">I secured $80K for machine vision inspection.</p><p class="det">First I built a Python and OpenCV label verification pipeline to show the idea worked on incoming packaging.</p><p class="det">Then I specified a Cognex In-Sight ViDi trial for eight packaging types and wrote the capital case. $80K in funding was approved.</p></div>
+      <div class="beat" id="b-3" aria-hidden="true"><p class="lab">Station 3 of 7 · Line side · Current role</p><p class="role">PFEP Logistics Engineer</p><p class="org"><span class="nb">Mack Trucks (Volvo Group)</span> <span aria-hidden="true">·</span> <span class="nb">Macungie, PA</span> <span aria-hidden="true">·</span> <span class="nb">Jun 2026 – Present</span></p><p class="head">I cut cab line shortages by a third.</p><p class="det">Offline shortages fell from 15% to 10% after I redesigned line-side setups and space and introduced kitting at the beginning of the line.</p><p class="det">I own PFEP for the cab and engine lines: 1,000+ part numbers, each with a station, container, quantity and replenishment trigger.</p></div>
+      <div class="beat" id="b-4" aria-hidden="true"><p class="lab">Station 4 of 7 · Earlier · Robotics</p><p class="role">Program Manager</p><p class="org"><span class="nb">Institute for Experiential Robotics, Northeastern University</span> <span aria-hidden="true">·</span> <span class="nb">Boston, MA</span> <span aria-hidden="true">·</span> <span class="nb">Oct 2023 – May 2025</span></p><p class="head">I ran operations for 10+ robotics labs.</p><p class="det">Day to day, the labs supported 100+ student researchers.</p><p class="det">I built a QR-code system to track shared lab equipment and space.</p></div>
+      <div class="beat" id="b-5a" aria-hidden="true"><p class="lab">Station 5 of 7 · Earlier · Makerspace</p><p class="role">Lead Lab Manager</p><p class="org"><span class="nb">Sherman Center, Northeastern University</span> <span aria-hidden="true">·</span> <span class="nb">Boston, MA</span> <span aria-hidden="true">·</span> <span class="nb">2023</span></p><p class="head">I cut makerspace out-of-stock incidents by 10%.</p><p class="det">I built an IoT and SQL inventory tracking system, so the makerspace tracked its own stock.</p></div>
+      <div class="beat" id="b-5b" aria-hidden="true"><p class="lab">Station 6 of 7 · Earlier · Startup</p><p class="role">Founder</p><p class="org"><span class="nb">IoTmatic Hub</span> <span aria-hidden="true">·</span> <span class="nb">Mumbai, India</span> <span aria-hidden="true">·</span> <span class="nb">2019 – 2022</span></p><p class="head">I founded a company around a smart shelf.</p><p class="det">I designed DASH, an IoT device that tracks on-shelf inventory in retail stores.</p><p class="det">8 early B2B adopters in 3 months. Alchemist Accelerator finalist.</p></div>
+      <div class="beat" id="b-6" aria-hidden="true"><p class="lab">Station 7 of 7 · First role · Inspection bench</p><p class="role">Quality Engineering Intern</p><p class="org"><span class="nb">Gear Masters</span> <span aria-hidden="true">·</span> <span class="nb">Mumbai, India</span> <span aria-hidden="true">·</span> <span class="nb">2018</span></p><p class="head">I started by inspecting gears.</p><p class="det">CMM measurement and Rockwell hardness testing.</p></div>
+      <div class="beat" id="b-7" aria-hidden="true"><p class="head">Where should I ship next?</p><p class="det">The proof is below: four projects, education and how to reach me.</p></div>
     </div>
+    <nav class="route" aria-label="Stations">
+      <a href="#film">Scan</a><a href="#film">Receiving</a><a href="#film">Vision</a><a href="#film">Line side</a><a href="#film">Robotics</a><a href="#film">Shelf</a><a href="#film">Inspection</a><a href="#film">Shipping</a>
+    </nav>
+    <p class="sr">In the film: tote label ND-0001 reads Name: Neel Arvind Desai. Role: PFEP Logistics Engineer, Mack Trucks (Volvo Group). Builds: tools that fix material flow. Quantity: declared 12, scanned 10, flagged, then verified at 10. Receiving monitor: Ship notice check, Supplier S-0417. Duplicate IDs: none found. Part number: present. Quantity: declared 12, scanned 10, flagged. Supplier feedback: drafted. Vision monitor: package, label and barcode match. Aisle signs: Boston 2023-25, Boston 2023, Mumbai 2019-22, Mumbai 2018. Printed route label: 01 Receiving, 02 Inspection, 03 Line side, 04 Robotics labs, 05 Makerspace, 06 Smart shelf, 07 Gear inspection. Ship to: open.</p>
   </div>
+</section>
 
-  <!-- HERO -->
-  <div id="top" data-screen-label="Hero" style="max-width: 1240px; margin: 0 auto; padding: 76px 32px 80px; display: grid; grid-template-columns: auto 1fr; gap: 64px; align-items: center;">
-    <div style="animation: heroIn 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) both;">
-      <img width="600" height="800" fetchpriority="high" decoding="async" src="./assets/img/neel-arvind-desai.webp" alt="Neel Arvind Desai" style="width: 300px; height: 300px; object-fit: cover; object-position: 50% 26%; border-radius: 50%; display: block;">
+<style>
+main section{padding:96px var(--m);border-top:1px solid var(--rule)}
+main h2{font-size:clamp(40px,5vw,64px);margin-bottom:48px}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,280px);gap:8px 32px;padding:32px 0;border-top:1px solid var(--rule);align-items:baseline}
+.row h3{font-size:32px;margin-bottom:8px}
+.row p{max-width:60ch}
+.row .meta{color:var(--body)}
+.ink{display:block;width:48px;height:2px;background:var(--teal);margin-bottom:32px}
+
+main section:nth-of-type(odd){background:var(--deep)}
+.rise{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px}
+.fig{display:block;font:600 clamp(34px,3.85vw,80px)/1 var(--sans);letter-spacing:-.04em;color:var(--metal);white-space:nowrap;text-decoration:none}
+.fig:hover,.fig:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.fig .to{color:var(--body);margin:0 .08em}
+.when{font:500 13px/1.4 var(--mono);letter-spacing:.03em;color:var(--body);margin-top:8px}
+.figs p.cap{font:400 18px/1.5 var(--sans);color:var(--body);margin-top:16px;padding-top:16px;border-top:1px solid var(--metal);max-width:24ch}
+/* Where I have worked: one row per employer, same rhythm as Education. Logo tile, employer and place, then roles with dates. */
+#worked .row{grid-template-columns:minmax(200px,230px) minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:16px 48px;padding:40px 0}
+#worked .row h3{font-size:28px;margin-bottom:6px}
+#worked .row p{color:var(--body)}
+.roles{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.roles li{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.roles b{font:600 18px/1.3 var(--sans);color:var(--ink)}
+.roles span{font:500 13px/1.3 var(--mono);letter-spacing:.03em;color:var(--body);white-space:nowrap}
+/* Logo tiles: one fixed size everywhere, artwork centred and scaled to fit, never altered. */
+.tile{display:flex;align-items:center;justify-content:center;justify-self:start;width:188px;height:88px;padding:10px 16px;box-sizing:border-box;background:#EEF0F2;border-radius:4px}
+.tile img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.tile.none{background:none}
+@media (max-width:900px){#worked .row{grid-template-columns:1fr;gap:16px}.tile.none{display:none}.roles li{flex-direction:column;gap:2px}}
+.emps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px;align-items:start}
+.emp .logos{display:flex;gap:16px;align-items:center;height:56px;margin-bottom:16px}
+.emp .slot{height:56px;padding:0 12px}
+.emp .vg{white-space:nowrap;font:500 13px/1 var(--mono);letter-spacing:.03em;color:var(--body)}
+.emp p{font:500 13px/1.6 var(--mono);letter-spacing:.03em;color:var(--body);margin-bottom:8px}
+.emp p b{font-weight:500;color:var(--ink)}
+#work .row{grid-template-columns:minmax(96px,160px) minmax(0,1fr) minmax(0,340px);gap:16px 48px;align-items:start;padding:48px 0}
+.num{font:600 clamp(64px,6.6vw,96px)/.9 var(--sans);letter-spacing:-.04em;color:var(--metal)}
+#work .meta{margin-top:16px}
+#work .row div p+p{margin-top:8px}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule)}.shot figcaption{font:500 12px/1.5 var(--mono);letter-spacing:.03em;color:var(--body);margin-top:8px}
+.pic{aspect-ratio:16/10;border:1px dashed var(--body);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font:500 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--body)}
+#education .row{grid-template-columns:minmax(200px,230px) 64px minmax(0,1fr) minmax(0,200px);align-items:center}
+#education .slot{height:56px;justify-self:start;max-width:190px;white-space:normal;text-align:center;line-height:1.3}
+@media (max-width:900px){.figs,.emps{grid-template-columns:repeat(2,minmax(0,1fr))}#work .row,#education .row{grid-template-columns:1fr}}
+@media (max-width:760px){.row{grid-template-columns:1fr}}
+</style>
+<main>
+  <section id="proof" aria-label="Results in numbers">
+    <div class="figs rise">
+      <div><a class="fig" href="#film" data-u="3.5">15%<span class="to" aria-label="to">→</span>10%</a><p class="cap">Cab line shortages</p><p class="when">Mack Trucks · 2026</p></div>
+      <div><a class="fig" href="#film" data-u="1.5">1,000+</a><p class="cap">Suppliers across four receiving sites</p><p class="when">Mack Trucks · 2025-26</p></div>
+      <div><a class="fig" href="#film" data-u="2.5">$80K</a><p class="cap">Approved for machine vision</p><p class="when">Mack Trucks · 2025-26</p></div>
+      <div><a class="fig" href="#film" data-u="5.75">8</a><p class="cap">Business adopters in 3 months</p><p class="when">IoTmatic Hub · 2019-22</p></div>
     </div>
-    <div>
-      <div style="animation: heroIn 0.9s 0.08s cubic-bezier(0.2, 0.6, 0.2, 1) both; font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px;">Supply chain analyst · Logistics packaging engineer</div>
-      <h1 style="animation: heroIn 0.9s 0.16s cubic-bezier(0.2, 0.6, 0.2, 1) both; font-family: 'Newsreader', serif; font-weight: 400; font-size: 60px; line-height: 1.08; margin: 0 0 24px; text-wrap: balance;">I find the story inside supply-chain data — then <em style="color: var(--accent);">build the tool</em> that fixes it.</h1>
-      <p style="animation: heroIn 0.9s 0.24s cubic-bezier(0.2, 0.6, 0.2, 1) both; font-size: 18px; line-height: 1.65; color: #5C5346; margin: 0 0 34px; max-width: 640px;">I run supplier packaging and material flow at a high-volume Volvo Group truck plant, and I build the tools that keep the data honest &mdash; label verification, station audits, shipping-notice checks. My PhD research asks where artificial intelligence actually changes supply chains; the plant floor is where I test the answer.</p>
-      <div style="animation: heroIn 0.9s 0.32s cubic-bezier(0.2, 0.6, 0.2, 1) both; display: flex; gap: 12px;">
-        <a href="mailto:neel8636@gmail.com" style="background: #2A241C; color: #F7F2E9; padding: 13px 26px; border-radius: 28px; font-weight: 600; font-size: 15px;">Get in touch</a>
-        <a href="https://www.linkedin.com/in/neel-arvind-desai/" style="border: 1px solid rgba(42,36,28,0.25); padding: 13px 26px; border-radius: 28px; font-weight: 600; font-size: 15px;">LinkedIn ↗</a>
-      </div>
+  </section>
+
+  <section id="worked">
+    <h2>Where I have worked</h2>
+    <div class="rows">
+      <article class="row rise"><span class="tile"><img src="logo-mack-trucks.png" alt="Mack Trucks" width="640" height="342"></span><div><h3>Mack Trucks (Volvo Group)</h3><p>Macungie, PA</p></div><ul class="roles"><li><b>PFEP Logistics Engineer</b><span>Jun 2026 – Present</span></li><li><b>Logistics Packaging Engineer</b><span>Jun 2025 – Jun 2026</span></li></ul></article>
+      <article class="row rise"><span class="tile"><img src="logo-northeastern-university.png" alt="Northeastern University" width="420" height="400"></span><div><h3>Northeastern University</h3><p>Boston, MA</p></div><ul class="roles"><li><b>Program Manager, Institute for Experiential Robotics</b><span>Oct 2023 – May 2025</span></li><li><b>Lead Lab Manager, Sherman Center</b><span>2023</span></li></ul></article>
+      <article class="row rise"><span class="tile none" aria-hidden="true"></span><div><h3>IoTmatic Hub</h3><p>Mumbai, India</p></div><ul class="roles"><li><b>Founder</b><span>2019 – 2022</span></li></ul></article>
+      <article class="row rise"><span class="tile none" aria-hidden="true"></span><div><h3>Gear Masters</h3><p>Mumbai, India</p></div><ul class="roles"><li><b>Quality Engineering Intern</b><span>2018</span></li></ul></article>
     </div>
-  </div>
+  </section>
 
-  <!-- EDUCATION (moved up) -->
-  <div id="education" data-screen-label="Education" style="background: #FFFDF8; border-top: 1px solid rgba(42,36,28,0.1); border-bottom: 1px solid rgba(42,36,28,0.1); scroll-margin-top: 80px;">
-    <div style="max-width: 1240px; margin: 0 auto; padding: 60px 32px 56px;">
-      <div data-reveal="" style="display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 28px;">
-        <h2 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 36px; margin: 0;">Education &amp; certifications</h2>
-        <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C;">Mechanical engineer → engineering manager → supply-chain researcher</span>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(232px, 1fr)); gap: 18px;">
-        <div data-reveal="" style="display: flex; gap: 18px; align-items: flex-start; background: #F7F2E9; border: 1px solid rgba(42,36,28,0.12); border-radius: 14px; padding: 24px;">
-          <svg width="54" height="54" viewBox="0 0 48 48" fill="none" aria-hidden="true" style="width: 54px; height: 54px; flex: none;"><circle cx="24" cy="24" r="23" fill="#FFFDF8" stroke="rgba(42,36,28,0.16)"></circle><path d="M24 14 L37 20 L24 26 L11 20 Z" fill="var(--accent)"></path><path d="M15 22.5 V29 C15 31.8 19 33.5 24 33.5 C29 33.5 33 31.8 33 29 V22.5" stroke="var(--accent)" stroke-width="2.2" fill="none" stroke-linecap="round"></path><path d="M37 20 V28.5" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"></path></svg>
-          <div>
-            <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;">Doctorate</div>
-            <div style="font-size: 16px; font-weight: 700; line-height: 1.35;">PhD, Business &mdash; Supply Chain Management with AI</div>
-            <div style="font-size: 14px; color: #6A6052; line-height: 1.55; margin-top: 4px;">University of the Cumberlands, Williamsburg, KY &middot; in progress</div>
-          </div>
-        </div>
-        <div data-reveal="" style="display: flex; gap: 18px; align-items: flex-start; background: #F7F2E9; border: 1px solid rgba(42,36,28,0.12); border-radius: 14px; padding: 24px;">
-          <img width="128" height="128" loading="lazy" decoding="async" src="./assets/img/northeastern-university.webp" alt="Northeastern University" style="width: 54px; height: 54px; object-fit: contain; flex: none;">
-          <div>
-            <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;">Master's</div>
-            <div style="font-size: 16px; font-weight: 700; line-height: 1.35;">MS, Engineering Management</div>
-            <div style="font-size: 14px; color: #6A6052; line-height: 1.55; margin-top: 4px;">Northeastern University, Boston · GPA 3.78/4.0</div>
-          </div>
-        </div>
-        <div data-reveal="" style="display: flex; gap: 18px; align-items: flex-start; background: #F7F2E9; border: 1px solid rgba(42,36,28,0.12); border-radius: 14px; padding: 24px;">
-          <img width="128" height="128" loading="lazy" decoding="async" src="./assets/img/university-of-california-berkeley.webp" alt="University of California, Berkeley" style="width: 54px; height: 54px; object-fit: contain; flex: none;">
-          <div>
-            <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;">Exchange program</div>
-            <div style="font-size: 16px; font-weight: 700; line-height: 1.35;">Graduate Certificate, Entrepreneurship</div>
-            <div style="font-size: 14px; color: #6A6052; line-height: 1.55; margin-top: 4px;">University of California, Berkeley · GPA 3.4/4.0</div>
-          </div>
-        </div>
-        <div data-reveal="" style="display: flex; gap: 18px; align-items: flex-start; background: #F7F2E9; border: 1px solid rgba(42,36,28,0.12); border-radius: 14px; padding: 24px;">
-          <img width="128" height="127" loading="lazy" decoding="async" src="./assets/img/srm-institute-of-science-and-technology.webp" alt="SRM Institute of Science and Technology" style="width: 54px; height: 54px; object-fit: contain; flex: none;">
-          <div>
-            <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;">Bachelor's</div>
-            <div style="font-size: 16px; font-weight: 700; line-height: 1.35;">B.Tech, Mechanical Engineering</div>
-            <div style="font-size: 14px; color: #6A6052; line-height: 1.55; margin-top: 4px;">SRM Institute of Science &amp; Technology, Chennai, India · GPA 3.0/4.0</div>
-          </div>
-        </div>
-      </div>
-      <div data-reveal="" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; align-items: center;">
-        <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A7E6C; margin-right: 6px;">Certified:</span>
-        <span style="font-size: 14px; font-weight: 600; background: #F7F2E9; border: 1px solid rgba(42,36,28,0.14); border-radius: 20px; padding: 8px 16px;">Lean Six Sigma Green Belt</span>
-        <span style="font-size: 14px; font-weight: 600; background: #F7F2E9; border: 1px solid rgba(42,36,28,0.14); border-radius: 20px; padding: 8px 16px;">Certified Scrum Product Owner (CSPO)</span>
-        <span style="font-size: 14px; font-weight: 600; background: #F7F2E9; border: 1px solid rgba(42,36,28,0.14); border-radius: 20px; padding: 8px 16px;">HarvardX Leadership</span>
-      </div>
-      <p data-reveal="" style="line-height: 1.7; color: #6A6052; margin: 18px 0 0; max-width: 820px; font-style: italic; font-family: 'Newsreader', serif; font-size: 18px;">Berkeley taught me to treat every bottleneck as a business problem — it's why I build tools like the ASN Validator instead of filing tickets.</p>
+  <section id="work">
+    <span class="ink" aria-hidden="true"></span>
+    <h2>Work</h2>
+    <div class="rows">
+      <article class="row rise"><p class="num" aria-hidden="true">01</p><div><h3>Cab line shortages, 15% to 10%</h3><p>Problem: offline shortages on the cab line stood at 15%.</p><p>Result: I redesigned line-side setups and space and introduced kitting at the beginning of the line. Shortages fell to 10%.</p><p class="lab meta">Mack Trucks · PFEP</p></div><div class="pic" role="img" aria-label="Picture for Cab line shortages, not yet supplied">Screenshot or photo<br>Cab line shortages</div></article>
+      <article class="row rise"><p class="num" aria-hidden="true">02</p><div><h3>ASN validator</h3><p>Problem: supplier ship notices can carry duplicate IDs, quantity mismatches and missing part numbers.</p><p>Result: I built a Python tool that flags all three before receiving. It is approved for rollout across Volvo Group.</p><p class="lab meta">Python · Approved for rollout</p></div><figure class="shot"><a href="asn-validator-illustration.png"><img src="asn-validator-illustration.png" alt="Illustration of the ASN validator on its Corrected ASN tab: a ship notice as received beside the same notice after checking, with one inserted line, three changed lines and one error marked. Summary: 3 issues: 1 duplicate ID, 1 quantity mismatch, 1 missing part number." width="1600" height="1000"></a><figcaption>Illustration of the ASN validator. Data shown is invented.</figcaption></figure></article>
+      <article class="row rise"><p class="num" aria-hidden="true">03</p><div><h3>Machine vision inspection</h3><p>Problem: I had to show that machine vision could inspect incoming packaging.</p><p>Result: my Python and OpenCV label verification pipeline showed it worked. I specified a Cognex In-Sight ViDi trial for eight packaging types, wrote the capital case and secured $80K in funding.</p><p class="lab meta">Python · OpenCV · Cognex</p></div><div class="pic" role="img" aria-label="Picture for Machine vision inspection, not yet supplied">Screenshot or photo<br>Machine vision inspection</div></article>
+      <article class="row rise"><p class="num" aria-hidden="true">04</p><div><h3>Power BI packaging reference</h3><p>Problem: receiving, quality and material handling teams all work from packaging specifications.</p><p>Result: I built one Power BI reference that all three use across the warehouses.</p><p class="lab meta">Power BI</p></div><div class="pic" role="img" aria-label="Picture for Power BI packaging reference, not yet supplied">Screenshot or photo<br>Power BI packaging reference</div></article>
     </div>
-  </div>
+  </section>
 
-  <!-- PATH (current → older, hover reveals linked projects) -->
-  <div id="path" data-screen-label="Path" style="background: #EFE7D8; scroll-margin-top: 80px;"><div style="max-width: 1240px; margin: 0 auto; padding: 68px 32px 72px;"><div data-reveal="" style="display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 26px;"><div style="font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent);">The path so far</div><div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C;">now → the beginning · tap an era to expand</div></div><div style="display: flex; flex-direction: column; gap: 14px;"><article id="era-volvo" data-era="volvo" data-reveal="" style="border-left: 3px solid var(--accent); background: #FFFDF8; border-radius: 0 14px 14px 0; box-shadow: 0 20px 40px -32px rgba(42,36,28,0.35); overflow: hidden;"><button type="button" aria-expanded="{{ eraVolvoOpen }}" aria-controls="era-volvo-body" sc-camel-on-click="{{ togEraVolvo }}" style="display: flex; align-items: center; gap: 18px; width: 100%; padding: 20px 22px; background: transparent; border: 0; cursor: pointer; font: inherit; color: inherit; text-align: left;"><div style="flex: 1; min-width: 0;"><div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);">Building the tools</div><div style="font-family: 'Newsreader', serif; font-size: 24px; color: #2A241C; margin-top: 3px; line-height: 1.2;">Volvo Group — Mack Trucks</div><div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C; margin-top: 4px;">2025 — present · contract via ALTEN Technology · Macungie, PA</div><div style="font-size: 14px; line-height: 1.55; color: #5C5346; margin-top: 10px; max-width: 60ch;">Supply-chain data nobody could read, turned into tools that read it for you.</div></div><img src="./assets/img/timeline/mack-logo.png" alt="Volvo Group — Mack Trucks logo" width="100" height="100" loading="lazy" decoding="async" style="width: 48px; height: 48px; object-fit: contain; flex: none;"><span aria-hidden="true" style="font-size: 22px; color: #8A7E6C; transition: transform 0.4s; transform: {{ eraVolvoChev }}; flex: none;">⌄</span></button><div id="era-volvo-body" role="region" style="display: grid; grid-template-rows: {{ eraVolvoRows }}; transition: grid-template-rows 0.55s cubic-bezier(0.3, 0.4, 0.1, 1);"><div style="overflow: hidden; min-height: 0;"><div style="opacity: {{ eraVolvoOp }}; transition: opacity 0.45s 0.1s; padding: 0 22px 24px 22px;"><div style="border-left: 2px solid rgba(42,36,28,0.14); padding: 0 0 0 22px; margin-top: 20px;"><div style="font-family: 'Newsreader', serif; font-size: 20px; color: #2A241C; margin-bottom: 2px;">Logistics Packaging Engineer</div><ul style="list-style: none; padding: 0; margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: #5C5346;"><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Run PFEP and line-side material flow for the cab line &mdash; part presentation, space, and kitting at beginning-of-line &mdash; so an operator reaches for the part instead of hunting for it.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Built the digital twin of my area: it reconciles what the system says is on the floor against what is actually there. Offline shortages fell from 15% to 10%.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Own inbound supplier compliance &mdash; packaging, labeling, ASN/EDI &mdash; from finding the non-conformance to driving the corrective action and the chargeback that pays for it.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Read the plant&#x27;s EDI/ASN traffic daily and catch shortages, mismatches, and receiving errors while they&#x27;re still in the file, not on the dock.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Built the finance cases for two warehouse technology investments &mdash; an AI vision compliance audit and an autonomous drone inventory program &mdash; quantifying chargeback recovery, ghost-inventory recovery, and labor redirection.</li></ul><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"><a href="#proj-asn"  style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 16px; padding: 6px 13px; background: #FFFDF8;">ASN Validator</a><a href="#proj-vision"  style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 16px; padding: 6px 13px; background: #FFFDF8;">AI Vision Audit</a><a href="#proj-dash"  style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 16px; padding: 6px 13px; background: #FFFDF8;">Power BI dashboards</a></div></div></div></div></div></article><article id="era-northeastern" data-era="northeastern" data-reveal="" style="border-left: 3px solid var(--accent); background: #FFFDF8; border-radius: 0 14px 14px 0; box-shadow: 0 20px 40px -32px rgba(42,36,28,0.35); overflow: hidden;"><button type="button" aria-expanded="{{ eraNortheasternOpen }}" aria-controls="era-northeastern-body" sc-camel-on-click="{{ togEraNortheastern }}" style="display: flex; align-items: center; gap: 18px; width: 100%; padding: 20px 22px; background: transparent; border: 0; cursor: pointer; font: inherit; color: inherit; text-align: left;"><div style="flex: 1; min-width: 0;"><div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);">Learning to ship</div><div style="font-family: 'Newsreader', serif; font-size: 24px; color: #2A241C; margin-top: 3px; line-height: 1.2;">Northeastern University</div><div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C; margin-top: 4px;">2021 — 2025 · Boston, MA</div><div style="font-size: 14px; line-height: 1.55; color: #5C5346; margin-top: 10px; max-width: 60ch;">Grad school, spent mostly in a machine shop and a startup studio.</div></div><img src="./assets/img/northeastern-university.webp" alt="Northeastern University mark" width="128" height="128" loading="lazy" decoding="async" style="width: 64px; height: 64px; object-fit: contain; flex: none;"><span aria-hidden="true" style="font-size: 22px; color: #8A7E6C; transition: transform 0.4s; transform: {{ eraNortheasternChev }}; flex: none;">⌄</span></button><div id="era-northeastern-body" role="region" style="display: grid; grid-template-rows: {{ eraNortheasternRows }}; transition: grid-template-rows 0.55s cubic-bezier(0.3, 0.4, 0.1, 1);"><div style="overflow: hidden; min-height: 0;"><div style="opacity: {{ eraNortheasternOp }}; transition: opacity 0.45s 0.1s; padding: 0 22px 24px 22px;"><div style="border-left: 2px solid rgba(42,36,28,0.14); padding: 0 0 0 22px; margin-top: 20px;"><div style="font-family: 'Newsreader', serif; font-size: 20px; color: #2A241C; margin-bottom: 2px;">MS, Engineering / Industrial Management</div><div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C; letter-spacing: 0.05em;">Sep 2021 — Aug 2023 · GPA 3.78/4.0</div><p style="font-size: 14.5px; line-height: 1.6; color: #5C5346; margin: 8px 0 0;">Product development, lean design, operations research, business model design.</p></div><div style="border-left: 2px solid rgba(42,36,28,0.14); padding: 0 0 0 22px; margin-top: 20px;"><div style="font-family: 'Newsreader', serif; font-size: 20px; color: #2A241C; margin-bottom: 2px;">Sherman Center for Engineering Entrepreneurship</div><div style="border-left: 1px dashed rgba(42,36,28,0.16); padding: 0 0 0 18px; margin-top: 14px;"><div style="font-family: 'Newsreader', serif; font-size: 18px; color: #2A241C; margin-bottom: 2px;">Venture Co-op, Product Development · Jul — Dec 2022</div><ul style="list-style: none; padding: 0; margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: #5C5346;"><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Five Scrum sprints on a temperature-controlled bottle: requirements, suppliers, schedule, test feedback.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>SolidWorks + Ansys; translated CFD and physical test data into design changes.</li></ul><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"><a href="#proj-tng"  style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 16px; padding: 6px 13px; background: #FFFDF8;">TnG bottle</a></div></div><div style="border-left: 1px dashed rgba(42,36,28,0.16); padding: 0 0 0 18px; margin-top: 14px;"><div style="font-family: 'Newsreader', serif; font-size: 18px; color: #2A241C; margin-bottom: 2px;">Lead Lab Manager · Jan — Oct 2023</div><ul style="list-style: none; padding: 0; margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: #5C5346;"><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Ran the makerspace: 3D printers, hand tools, power tools.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Wrote the OSHA-aligned safety protocols, SOPs, and training modules students actually used.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Built an IoT-based inventory tracking system for lab stock; out-of-stock incidents down ~10%.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Budget planning and financial analysis for the inventory and space renovation project.</li></ul><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"></div></div></div><div style="border-left: 2px solid rgba(42,36,28,0.14); padding: 0 0 0 22px; margin-top: 20px;"><div style="font-family: 'Newsreader', serif; font-size: 20px; color: #2A241C; margin-bottom: 2px;">Program Manager — Institute for Experiential Robotics · Oct 2023 — May 2025</div><ul style="list-style: none; padding: 0; margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: #5C5346;"><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>QR-based equipment tracking workflow on Microsoft automation tools; made shared-lab utilization measurable.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>DFA analysis for a drone test cage — safety and facility compliance.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Design changes on an underwater submersible; research build cost down 7%.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Cost analysis for research hardware builds, feeding sourcing decisions.</li></ul><div style="border-left: 2px solid var(--accent); padding: 4px 0 4px 16px; margin-top: 14px; background: rgba(255,253,248,0.5); border-radius: 0 8px 8px 0;"><div style="font-family: 'Newsreader', serif; font-size: 18px; color: #2A241C; margin-bottom: 2px;">robotics.northeastern.edu</div><p style="font-size: 14.5px; line-height: 1.6; color: #5C5346; margin: 8px 0 0;">Rebuilt the Institute&#x27;s existing public site and ran it: the research
-      taxonomy (5 application areas × 11 robotics areas, filterable), the lab and equipment
-      directory, and the news, seminar, and faculty-spotlight pipelines. Partner-facing pages for
-      NSF, DARPA, NASA, DoD, ONR, Amazon Robotics, and MathWorks.</p><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"><a href="https://robotics.northeastern.edu/" target="_blank" rel="noopener" style="font-family: 'Space Mono', monospace; font-size: 12px; color: #5C5346; border: 1px solid rgba(42,36,28,0.25); border-radius: 16px; padding: 6px 13px; background: #FFFDF8;">Institute for Experiential Robotics ↗</a></div></div></div></div></div></div></article><article id="era-iotmatic" data-era="iotmatic" data-reveal="" style="border-left: 3px solid var(--accent); background: #FFFDF8; border-radius: 0 14px 14px 0; box-shadow: 0 20px 40px -32px rgba(42,36,28,0.35); overflow: hidden;"><button type="button" aria-expanded="{{ eraIotmaticOpen }}" aria-controls="era-iotmatic-body" sc-camel-on-click="{{ togEraIotmatic }}" style="display: flex; align-items: center; gap: 18px; width: 100%; padding: 20px 22px; background: transparent; border: 0; cursor: pointer; font: inherit; color: inherit; text-align: left;"><div style="flex: 1; min-width: 0;"><div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);">Running the company</div><div style="font-family: 'Newsreader', serif; font-size: 24px; color: #2A241C; margin-top: 3px; line-height: 1.2;">DOT → IoTmatic Hub — Founder</div><div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C; margin-top: 4px;">2019 — 2022 · Mumbai, India</div><div style="font-size: 14px; line-height: 1.55; color: #5C5346; margin-top: 10px; max-width: 60ch;">Built the hardware, sold the hardware, deployed the hardware.</div></div><img src="./assets/img/timeline/dot-logo.webp" alt="DOT → IoTmatic Hub — Founder mark" width="256" height="256" loading="lazy" decoding="async" style="width: 64px; height: 64px; object-fit: contain; flex: none;"><span aria-hidden="true" style="font-size: 22px; color: #8A7E6C; transition: transform 0.4s; transform: {{ eraIotmaticChev }}; flex: none;">⌄</span></button><div id="era-iotmatic-body" role="region" style="display: grid; grid-template-rows: {{ eraIotmaticRows }}; transition: grid-template-rows 0.55s cubic-bezier(0.3, 0.4, 0.1, 1);"><div style="overflow: hidden; min-height: 0;"><div style="opacity: {{ eraIotmaticOp }}; transition: opacity 0.45s 0.1s; padding: 0 22px 24px 22px;"><p style="font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C; margin: 12px 0 0; padding: 10px 12px; background: rgba(194,104,63,0.06); border-left: 2px solid var(--accent); border-radius: 0 4px 4px 0;">Founded as DOT; later renamed IoTmatic Hub. The product was DASH —
-  Direct Automatic Shelf Helper.</p><div style="border-left: 2px solid rgba(42,36,28,0.14); padding: 0 0 0 22px; margin-top: 20px;"><div style="font-family: 'Newsreader', serif; font-size: 20px; color: #2A241C; margin-bottom: 2px;">Founder &amp; Product Designer</div><ul style="list-style: none; padding: 0; margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: #5C5346;"><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>DASH — a smart-shelf weighing device capturing real-time, shelf-level inventory data.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>MVP shipped; 8 early adopters signed in the first 3 months.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Deployed with ITC across remote retail sites, replacing routine field-rep visits.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Owned it end to end: hardware iteration, enterprise sales, paid deployments, pricing.</li></ul><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"><a href="#proj-dot"  style="font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 16px; padding: 6px 13px; background: #FFFDF8;">DASH smart shelf</a><a href="https://youtu.be/tii4qitD3UE" target="_blank" rel="noopener" style="font-family: 'Space Mono', monospace; font-size: 12px; color: #5C5346; border: 1px solid rgba(42,36,28,0.25); border-radius: 16px; padding: 6px 13px; background: #FFFDF8;">DASH demo</a></div></div><div style="border-left: 2px solid rgba(42,36,28,0.14); padding: 0 0 0 22px; margin-top: 20px;"><div style="font-family: 'Newsreader', serif; font-size: 20px; color: #2A241C; margin-bottom: 2px;">UC Berkeley — Graduate Certificate, Entrepreneurship · Jan — Jun 2020</div><div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C; letter-spacing: 0.05em;">GPA 3.4/4.0</div><div style="border-left: 2px solid var(--accent); padding: 4px 0 4px 16px; margin-top: 14px; background: rgba(255,253,248,0.5); border-radius: 0 8px 8px 0;"><div style="font-family: 'Newsreader', serif; font-size: 18px; color: #2A241C; margin-bottom: 2px;">CoronAI — Google Developer Student Clubs Solution Challenge 2020, winning team</div><p style="font-size: 14.5px; line-height: 1.6; color: #5C5346; margin: 8px 0 0;">A chest band using electro-impedance sensors and image processing to
-      flag COVID-affected lungs without a CT scan — so doctors and nurses could monitor lung
-      function without close contact.</p><a href="https://www.youtube.com/watch?v=2Go1ok0Xagk" target="_blank" rel="noopener" style="position: relative; display: block; margin-top: 14px; overflow: hidden; border-radius: 12px; background: #000; aspect-ratio: 16 / 9; max-width: 480px; text-decoration: none;"><img src="./assets/img/timeline/gdsc-coronai.webp" alt="CoronAI — Google Developer Student Clubs Solution Challenge 2020, winning team — poster" width="800" height="450" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.86;"><span aria-hidden="true" style="position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,0.5); pointer-events: none;">▶</span><span style="position: absolute; left: 12px; bottom: 10px; font-family: 'Space Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.9); letter-spacing: 0.1em; text-transform: uppercase;">Watch on YouTube ↗</span></a></div><div style="border-left: 2px solid #5C5346; padding: 4px 0 4px 16px; margin-top: 14px; background: rgba(255,253,248,0.5); border-radius: 0 8px 8px 0;"><div style="font-family: 'Newsreader', serif; font-size: 18px; color: #2A241C; margin-bottom: 2px;">Project BLEND</div><p style="font-size: 14.5px; line-height: 1.6; color: #5C5346; margin: 8px 0 0;">A shoulder-mounted device for blind and low-vision users: a camera and
-      image-processing model identify nearby objects and speak the object, its distance, and which
-      way to move to avoid a collision.</p></div></div></div></div></div></article><article id="era-srm" data-era="srm" data-reveal="" style="border-left: 3px solid var(--accent); background: #FFFDF8; border-radius: 0 14px 14px 0; box-shadow: 0 20px 40px -32px rgba(42,36,28,0.35); overflow: hidden;"><button type="button" aria-expanded="{{ eraSrmOpen }}" aria-controls="era-srm-body" sc-camel-on-click="{{ togEraSrm }}" style="display: flex; align-items: center; gap: 18px; width: 100%; padding: 20px 22px; background: transparent; border: 0; cursor: pointer; font: inherit; color: inherit; text-align: left;"><div style="flex: 1; min-width: 0;"><div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);">Where the engineering started</div><div style="font-family: 'Newsreader', serif; font-size: 24px; color: #2A241C; margin-top: 3px; line-height: 1.2;">SRM Institute of Science and Technology</div><div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C; margin-top: 4px;">2017 — 2021 · Chennai, India</div><div style="font-size: 14px; line-height: 1.55; color: #5C5346; margin-top: 10px; max-width: 60ch;">Mechanical engineering, a published paper, and a cryogenic pipeline.</div></div><span aria-hidden="true" style="font-size: 22px; color: #8A7E6C; transition: transform 0.4s; transform: {{ eraSrmChev }}; flex: none;">⌄</span></button><div id="era-srm-body" role="region" style="display: grid; grid-template-rows: {{ eraSrmRows }}; transition: grid-template-rows 0.55s cubic-bezier(0.3, 0.4, 0.1, 1);"><div style="overflow: hidden; min-height: 0;"><div style="opacity: {{ eraSrmOp }}; transition: opacity 0.45s 0.1s; padding: 0 22px 24px 22px;"><div style="border-left: 2px solid rgba(42,36,28,0.14); padding: 0 0 0 22px; margin-top: 20px;"><div style="font-family: 'Newsreader', serif; font-size: 20px; color: #2A241C; margin-bottom: 2px;">BTech, Mechanical Engineering</div><div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C; letter-spacing: 0.05em;">GPA 3.0/4.0 · SRM Innovation &amp; Incubation Center</div></div><div style="border-left: 2px solid rgba(42,36,28,0.14); padding: 0 0 0 22px; margin-top: 20px;"><div style="font-family: 'Newsreader', serif; font-size: 20px; color: #2A241C; margin-bottom: 2px;">Praxair (Linde) — System Design Engineer, internship · Nov — Dec 2019</div><ul style="list-style: none; padding: 0; margin: 10px 0 0; font-size: 14.5px; line-height: 1.6; color: #5C5346;"><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>Led installation of vacuum-jacketed insulated cryogenic pipeline; heat loss cut 65%, finished 4 days early.</li><li style="margin: 6px 0; padding-left: 18px; position: relative;"><span style="position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);"></span>FMEA on the pipeline install; fixes extended insulation lifecycle.</li></ul><img src="./assets/img/timeline/praxair.webp" alt="Cryogenic pipeline insulation work at Praxair, Mumbai" style="max-width:100%; margin-top: 12px;"><img src="./assets/img/timeline/linde-logo.png" alt="Linde logo" style="max-width:100%; margin-top: 12px;"></div></div></div></div></article></div></div><style>#path article button:focus-visible {  outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px;}#path article button:hover {  background: rgba(255,253,248,0.6) !important;}</style></div>
-
-  <!-- WORK (expanding projects) -->
-  <div id="work" data-screen-label="Work" style="max-width: 1240px; margin: 0 auto; padding: 76px 32px 40px; scroll-margin-top: 60px;">
-    <div data-reveal="" style="font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;">Built, shipped, in use</div>
-    <div data-reveal="" style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; margin-bottom: 28px;">
-      <h2 style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 44px; margin: 0;">Problems I couldn't leave alone</h2>
-      <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C;">the first three run at Mack Trucks daily</span>
+  <section id="education">
+    <h2>Education</h2>
+    <div class="rows">
+      <article class="row rise"><span class="tile"><img src="logo-university-of-the-cumberlands.png" alt="University of the Cumberlands" width="2323" height="512"></span><p class="lab">PhD</p><div><h3>Supply Chain Management with AI</h3><p>University of the Cumberlands. In progress.</p></div><p class="lab meta">In progress</p></article>
+      <article class="row rise"><span class="tile"><img src="logo-northeastern-university.png" alt="Northeastern University" width="420" height="400"></span><p class="lab">MS</p><div><h3>Engineering Management</h3><p>Northeastern University, Boston.</p></div><p class="lab meta">GPA 3.78</p></article>
+      <article class="row rise"><span class="tile"><img src="logo-srm.png" alt="SRM" width="250" height="250"></span><p class="lab">BTech</p><div><h3>Mechanical Engineering</h3><p>SRM Institute of Science and Technology, Chennai.</p></div><p class="lab meta"></p></article>
     </div>
+  </section>
 
-    <!-- ══ ASN VALIDATOR ══ -->
-    <div id="proj-asn" data-reveal="" style="border-top: 1px solid rgba(42,36,28,0.14); scroll-margin-top: 90px;">
-      <div sc-camel-on-click="{{ togAsn }}" style="display: flex; align-items: center; gap: 22px; padding: 20px 10px; cursor: pointer; border-radius: 12px; transition: background 0.3s;" style-hover="background: rgba(255,253,248,0.9)">
-        <img width="128" height="128" loading="lazy" decoding="async" src="./assets/img/asn-validator-thumb.webp" alt="ASN Validator app UI" style="width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: none;">
-        <div style="flex: 1;">
-          <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A7E6C; margin-bottom: 4px;">Volvo Group — Mack Trucks · Python + Tkinter</div>
-          <div style="font-family: 'Newsreader', serif; font-size: 28px;">The ASN Validator</div>
-        </div>
-        <span style="font-size: 22px; color: #8A7E6C; transition: transform 0.4s; transform: {{ asnChev }};">⌄</span>
-      </div>
-      <div style="display: grid; grid-template-rows: {{ asnRows }}; transition: grid-template-rows 0.65s cubic-bezier(0.3, 0.4, 0.1, 1);">
-        <div style="overflow: hidden; min-height: 0;">
-          <div style="opacity: {{ asnOp }}; transition: opacity 0.5s 0.12s; padding: 8px 10px 38px;">
-            <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 24px; flex-wrap: wrap;">
-              <p style="font-size: 16px; line-height: 1.7; color: #5C5346; margin: 0; max-width: 700px;">Suppliers send shipping notices in three EDI dialects, and a bad one quietly costs money &mdash; a missing label, a pack count that will not reconcile, a quantity nobody catches until receiving. So I wrote a desktop tool that reads every segment in plain English, fixes what it can safely fix, explains what it cannot, and writes the report that goes back to the supplier. It runs as a one-click executable on the team&#x27;s machines.</p>
-              <div style="display: flex; gap: 26px; flex: none;">
-                <div><div style="font-family: 'Newsreader', serif; font-size: 34px; color: var(--accent);">3</div><div style="font-size: 13px; color: #8A7E6C; line-height: 1.4;">formats: DESADV,<br>X12 856, Volvo XML</div></div>
-                <div><div style="font-family: 'Newsreader', serif; font-size: 34px; color: var(--accent);">323</div><div style="font-size: 13px; color: #8A7E6C; line-height: 1.4;">real production ASNs<br>in the test corpus</div></div>
-              </div>
-            </div>
-
-            <div style="background: #EFE7D8; border-radius: 18px; padding: 40px 44px 20px;">
-              <div data-om-raster="" style="background: #eef1f6; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -28px rgba(42,36,28,0.5); border: 1px solid rgba(42,36,28,0.08); font-family: 'Segoe UI', system-ui, sans-serif; color: #1e293b;">
-                <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #ffffff; border-bottom: 1px solid #e2e8f0;">
-                  <img width="128" height="67" loading="lazy" decoding="async" src="./assets/img/asn-validator.webp" alt="" style="width: 16px; height: 16px; border-radius: 3px;">
-                  <span style="font-size: 12px; color: #334155;">ASN Validator</span>
-                  <span style="margin-left: auto; display: flex; gap: 16px; color: #94a3b8; font-size: 12px;"><span>—</span><span>□</span><span>✕</span></span>
-                </div>
-                <div style="padding: 16px 20px 0;">
-                  <div style="font-size: 21px; font-weight: 600; color: #0f172a;">ASN Validator</div>
-                  <div style="font-size: 12px; color: #64748b; margin: 2px 0 12px;">X12 856 &amp; EDIFACT DESADV D07A &nbsp;·&nbsp; every segment checked, in plain English</div>
-                  <div style="display: flex; gap: 6px; align-items: center;">
-                    <span style="font-size: 12.5px; color: #334155;">Folder:</span>
-                    <span style="flex: 1; background: #fff; border: 1px solid #d8dee9; border-radius: 4px; padding: 7px 10px; font-size: 12.5px; color: #334155;">C:\Users\neel\Desktop\ASN</span>
-                    <span style="background: #eef1f6; border: 1px solid #d8dee9; border-radius: 4px; padding: 7px 13px; font-size: 12.5px;">Browse</span>
-                    <span style="background: #2563eb; color: #fff; border-radius: 4px; padding: 7px 14px; font-size: 12.5px; font-weight: 600;">Validate Folder</span>
-                    <span style="background: #eef1f6; border: 1px solid #d8dee9; border-radius: 4px; padding: 7px 13px; font-size: 12.5px;">Files...</span>
-                    <span style="background: #eef1f6; border: 1px solid #d8dee9; border-radius: 4px; padding: 7px 13px; font-size: 12.5px; color: #047857;">● Watching</span>
-                    <span style="background: #eef1f6; border: 1px solid #d8dee9; border-radius: 4px; padding: 7px 13px; font-size: 12.5px;">Report...</span>
-                  </div>
-                  <div style="display: flex; gap: 10px; padding: 14px 0;">
-                    <div style="background: #fff; border: 1px solid #d8dee9; padding: 10px 20px;"><div style="font-size: 19px; font-weight: 700; color: #0f172a;">6</div><div style="font-size: 11px; color: #64748b;">files</div></div>
-                    <div style="background: #fff; border: 1px solid #d8dee9; padding: 10px 20px;"><div style="font-size: 19px; font-weight: 700; color: #16a34a;">3</div><div style="font-size: 11px; color: #64748b;">correct</div></div>
-                    <div style="background: #fff; border: 1px solid #d8dee9; padding: 10px 20px;"><div style="font-size: 19px; font-weight: 700; color: #d97706;">1</div><div style="font-size: 11px; color: #64748b;">need a look</div></div>
-                    <div style="background: #fff; border: 1px solid #d8dee9; padding: 10px 20px;"><div style="font-size: 19px; font-weight: 700; color: #dc2626;">2</div><div style="font-size: 11px; color: #64748b;">have errors</div></div>
-                  </div>
-                </div>
-                <div style="display: grid; grid-template-columns: 300px 1fr; gap: 14px; padding: 0 20px 18px;">
-                  <div style="background: #fff; border: 1px solid #d8dee9; font-size: 12px; align-self: start;">
-                    <div style="display: flex; justify-content: space-between; padding: 7px 10px; border-bottom: 1px solid #e2e8f0; color: #64748b; font-size: 11px;"><span>File</span><span>Result</span></div>
-                    <div style="display: flex; justify-content: space-between; padding: 7px 10px; background: #dbeafe;"><span style="color: #0f172a;">10448327.txt</span><span style="color: #dc2626; font-weight: 600;">ERRORS</span></div>
-                    <div style="display: flex; justify-content: space-between; padding: 7px 10px;"><span style="color: #334155;">ASN_304118_X12_856.edi</span><span style="color: #16a34a; font-weight: 600;">OK</span></div>
-                    <div style="display: flex; justify-content: space-between; padding: 7px 10px;"><span style="color: #334155;">MVO_ASN_VOLXML.xml</span><span style="color: #16a34a; font-weight: 600;">OK</span></div>
-                    <div style="display: flex; justify-content: space-between; padding: 7px 10px;"><span style="color: #334155;">ASN_30551744_original.edi</span><span style="color: #d97706; font-weight: 600;">NEEDS A LOOK</span></div>
-                    <div style="display: flex; justify-content: space-between; padding: 7px 10px;"><span style="color: #334155;">ASN_30551744_corrected.edi</span><span style="color: #16a34a; font-weight: 600;">OK</span></div>
-                    <div style="display: flex; justify-content: space-between; padding: 7px 10px;"><span style="color: #334155;">DELFOR_forecast.edi</span><span style="color: #dc2626; font-weight: 600;">ERRORS</span></div>
-                  </div>
-                  <div>
-                    <div style="font-size: 14px; font-weight: 700; color: #b91c1c;">10448327.txt</div>
-                    <div style="font-size: 11.5px; color: #64748b; margin: 2px 0 8px;">EDIFACT_DESADV &nbsp;·&nbsp; Has errors &nbsp;·&nbsp; 2 error(s), 0 note(s)</div>
-                    <div style="display: flex; gap: 2px;">
-                      <span style="background: #e5e9f2; color: #64748b; font-size: 12px; padding: 7px 16px; border-radius: 5px 5px 0 0;">Diagnosis</span>
-                      <span style="background: #fff; color: #2563eb; font-size: 12px; font-weight: 600; padding: 7px 16px; border-radius: 5px 5px 0 0;">Segment Check</span>
-                      <span style="background: #e5e9f2; color: #64748b; font-size: 12px; padding: 7px 16px; border-radius: 5px 5px 0 0;">Corrected ASN</span>
-                      <span style="background: #e5e9f2; color: #64748b; font-size: 12px; padding: 7px 16px; border-radius: 5px 5px 0 0;">Full Report</span>
-                    </div>
-                    <div style="background: #fff; border: 1px solid #d8dee9; font-size: 12px;">
-                      <div style="display: flex; gap: 8px; padding: 8px 10px;">
-                        <span style="background: #dcfce7; color: #16a34a; font-weight: 600; font-size: 10.5px; padding: 2px 8px;">Correct</span>
-                        <span style="background: #fef3c7; color: #d97706; font-weight: 600; font-size: 10.5px; padding: 2px 8px;">Needs a look</span>
-                        <span style="background: #fee2e2; color: #dc2626; font-weight: 600; font-size: 10.5px; padding: 2px 8px;">Error</span>
-                      </div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 6px 10px; border-bottom: 1px solid #e2e8f0; color: #64748b; font-size: 11px;"><span>Segment</span><span>Status</span><span>Value</span><span>What it means / issue</span></div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 5px 10px; background: #f8fafc; font-weight: 600; color: #334155;"><span>▽ Pack sequence 2 — part 11204417</span><span></span><span></span><span></span></div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 5px 10px 5px 22px; background: #f0fdf4; color: #334155;"><span>Number of packages</span><span style="color:#16a34a;">OK</span><span>1</span><span></span></div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 5px 10px 5px 22px; background: #f0fdf4; color: #334155;"><span>Quantity per package</span><span style="color:#16a34a;">OK</span><span>16</span><span></span></div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 5px 10px 5px 22px; background: #f0fdf4; color: #334155;"><span>Handling-unit type</span><span style="color:#16a34a;">OK</span><span>S = simplified pack</span><span style="color:#64748b;">one box is the handling unit</span></div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 5px 10px 5px 22px; background: #f0fdf4; color: #334155;"><span>Package label serial(s)</span><span style="color:#16a34a;">OK</span><span>0000310455 (1 label)</span><span></span></div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 5px 10px 5px 22px; background: #f0fdf4; color: #334155;"><span>Despatched quantity</span><span style="color:#16a34a;">OK</span><span>16</span><span style="color:#64748b;">1 pack × 16 = 16 ✓</span></div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 5px 10px; background: #f8fafc; font-weight: 600; color: #334155;"><span>▽ Pack sequence 3 — part 11204632</span><span></span><span></span><span></span></div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 5px 10px 5px 22px; background: #f0fdf4; color: #334155;"><span>Number of packages</span><span style="color:#16a34a;">OK</span><span>4</span><span></span></div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 5px 10px 5px 22px; background: #fee2e2; color: #334155;"><span style="font-weight:600;">Package label serial(s)</span><span style="color:#dc2626; font-weight:700;">ERROR</span><span>0000310887 … (3 labels)</span><span style="color:#b91c1c;">4 packages declared but only 3 labels — one HU label is missing</span></div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 5px 10px 5px 22px; background: #fee2e2; color: #334155;"><span style="font-weight:600;">Despatched quantity</span><span style="color:#dc2626; font-weight:700;">ERROR</span><span>64</span><span style="color:#b91c1c;">Σ(packages × qty/pack) = 48 ≠ 64 — packs don't reconcile</span></div>
-                      <div style="display: grid; grid-template-columns: 1.7fr 0.6fr 1.6fr 2.3fr; column-gap: 10px; padding: 5px 10px 5px 22px; background: #fef3c7; color: #334155;"><span>Part number</span><span style="color:#d97706; font-weight:700;">CHECK</span><span>11204632XXXX</span><span style="color:#92400e;">looks like a placeholder — confirm against the order</span></div>
-                    </div>
-                    <div style="font-size: 11px; color: #64748b; font-style: italic; padding: 7px 2px;">The despatched quantity is never changed — only packs, serials, and segment counts.</div>
-                  </div>
-                </div>
-              </div>
-              <div style="text-align: center; font-family: 'Space Mono', monospace; font-size: 12px; color: #8A7E6C; padding: 14px 0 6px;">The actual interface, recreated — built in Python + Tkinter, distributed as a one-click .exe to the team</div>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 22px;">
-              <div style="background: #FFFDF8; border: 1px solid rgba(42,36,28,0.12); border-radius: 12px; padding: 22px 24px;">
-                <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;">Plain English, not EDI</div>
-                <p style="font-size: 14px; line-height: 1.6; color: #5C5346; margin: 0;">Every segment of every pack sequence, spelled out — "S = simplified pack," not <span style="font-family: 'Space Mono', monospace; font-size: 12.5px;">PAC+1+S</span>. Nothing hidden: a missing segment shows up as a red row.</p>
-              </div>
-              <div style="background: #FFFDF8; border: 1px solid rgba(42,36,28,0.12); border-radius: 12px; padding: 22px 24px;">
-                <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;">Corrections you can trust</div>
-                <p style="font-size: 14px; line-height: 1.6; color: #5C5346; margin: 0;">Auto-fixes pack counts, splits CPS loops, recounts trailers. The despatched quantity is never touched, invented serials are flagged, and a fix that makes things worse rolls itself back.</p>
-              </div>
-              <div style="background: #FFFDF8; border: 1px solid rgba(42,36,28,0.12); border-radius: 12px; padding: 22px 24px;">
-                <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;">Watches the folder</div>
-                <p style="font-size: 14px; line-height: 1.6; color: #5C5346; margin: 0;">Drop an ASN in and it's validated within seconds, logged to CSV, and sorted into <span style="font-family: 'Space Mono', monospace; font-size: 12.5px;">_passed</span> / <span style="font-family: 'Space Mono', monospace; font-size: 12.5px;">_failed</span> — no babysitting.</p>
-              </div>
-              <div style="background: #FFFDF8; border: 1px solid rgba(42,36,28,0.12); border-radius: 12px; padding: 22px 24px;">
-                <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;">Supplier-ready reports</div>
-                <p style="font-size: 14px; line-height: 1.6; color: #5C5346; margin: 0;">One click builds an executive summary, error frequencies, and corrective actions — as emailable text and polished HTML, split per supplier when a batch spans several.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+<style>
+#contact{padding-bottom:128px}
+.ask{font:400 20px/1.5 var(--sans);color:var(--ink);max-width:60ch;margin:-16px 0 32px}
+.links{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.links a{font:600 clamp(24px,3vw,32px)/1.2 var(--sans);letter-spacing:-.02em;color:var(--ink);text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:8px;padding:8px 0;overflow-wrap:anywhere}
+</style>
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="links">
+      <a href="mailto:neel8636@gmail.com">neel8636@gmail.com</a>
+      <a href="https://www.linkedin.com/in/neel-arvind-desai" target="_blank" rel="noopener">linkedin.com/in/neel-arvind-desai</a>
     </div>
+  </section>
+</main>
+<script>(function(){var els=document.querySelectorAll(".rise");if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return;}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}})},{rootMargin:"0px 0px -8% 0px"});els.forEach(function(e){io.observe(e)});})();</script>
 
-    <!-- ══ VISION ══ -->
-    <div id="proj-vision" data-reveal="" style="border-top: 1px solid rgba(42,36,28,0.14); scroll-margin-top: 90px;">
-      <div sc-camel-on-click="{{ togVision }}" style="display: flex; align-items: center; gap: 22px; padding: 20px 10px; cursor: pointer; border-radius: 12px; transition: background 0.3s;" style-hover="background: rgba(255,253,248,0.9)">
-        <img width="128" height="128" loading="lazy" decoding="async" src="./assets/img/ai-vision-box-classification-thumb.webp" alt="AI vision box classification" style="width: 64px; height: 64px; border-radius: 14px; object-fit: cover; object-position: left 20%; flex: none;">
-        <div style="flex: 1;">
-          <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A7E6C; margin-bottom: 4px;">Volvo Group — Mack Trucks · Python + OpenCV</div>
-          <div style="font-family: 'Newsreader', serif; font-size: 28px;">Teaching a camera to audit boxes</div>
-        </div>
-        <span style="font-size: 22px; color: #8A7E6C; transition: transform 0.4s; transform: {{ visionChev }};">⌄</span>
-      </div>
-      <div style="display: grid; grid-template-rows: {{ visionRows }}; transition: grid-template-rows 0.65s cubic-bezier(0.3, 0.4, 0.1, 1);">
-        <div style="overflow: hidden; min-height: 0;">
-          <div style="opacity: {{ visionOp }}; transition: opacity 0.5s 0.12s; padding: 8px 10px 38px;">
-            <div style="display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; align-items: center;">
-              <div>
-                <p style="font-size: 16px; line-height: 1.7; color: #5C5346; margin: 0 0 16px;">A Python and OpenCV pipeline reads packaging barcodes in batches and cross-checks them against the packaging instruction and the shipping notice, while a vision model I trained myself classifies box types on the receiving line. I taught it to say &quot;unclassified&quot; rather than guess, which is the part that makes it worth trusting. Audit effort moves off sampling and onto the exceptions that actually matter.</p>
-                <p style="font-size: 16px; line-height: 1.7; color: #5C5346; margin: 0 0 18px;">I trained the camera's classification model myself — showing it every box family, tuning confidence thresholds, and teaching it to say "unclassified" instead of guessing.</p>
-                <a href="https://youtu.be/vtV5QH9Lf0U" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Space Mono', monospace; font-size: 14px; color: var(--accent);"><span style="width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #F7F2E9; display: inline-flex; align-items: center; justify-content: center; font-size: 14px;">▶</span> Watch my camera-training walkthrough</a>
-              </div>
-              <img width="1042" height="563" loading="lazy" decoding="async" src="./assets/img/ai-vision-box-classification.webp" alt="AI vision box classification" style="width: 100%; height: 340px; object-fit: cover; object-position: left 20%; border-radius: 14px; border: 1px solid rgba(42,36,28,0.12); display: block;">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══ DASHBOARDS ══ -->
-    <div id="proj-dash" data-reveal="" style="border-top: 1px solid rgba(42,36,28,0.14); scroll-margin-top: 90px;">
-      <div sc-camel-on-click="{{ togDash }}" style="display: flex; align-items: center; gap: 22px; padding: 20px 10px; cursor: pointer; border-radius: 12px; transition: background 0.3s;" style-hover="background: rgba(255,253,248,0.9)">
-        <img width="128" height="128" loading="lazy" decoding="async" src="./assets/img/supplier-compliance-dashboard-power-bi-thumb.webp" alt="Supplier compliance Power BI dashboard" style="width: 64px; height: 64px; border-radius: 14px; object-fit: cover; object-position: top; flex: none; background: #fff; border: 1px solid rgba(42,36,28,0.1);">
-        <div style="flex: 1;">
-          <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A7E6C; margin-bottom: 4px;">Volvo Group — Mack Trucks · Power BI</div>
-          <div style="font-family: 'Newsreader', serif; font-size: 28px;">Dashboards people actually use</div>
-        </div>
-        <span style="font-size: 22px; color: #8A7E6C; transition: transform 0.4s; transform: {{ dashChev }};">⌄</span>
-      </div>
-      <div style="display: grid; grid-template-rows: {{ dashRows }}; transition: grid-template-rows 0.65s cubic-bezier(0.3, 0.4, 0.1, 1);">
-        <div style="overflow: hidden; min-height: 0;">
-          <div style="opacity: {{ dashOp }}; transition: opacity 0.5s 0.12s; padding: 8px 10px 38px;">
-            <div style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; align-items: center;">
-              <div style="position: relative; height: 360px; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid rgba(42,36,28,0.12);">
-                <div style="display: flex; height: 100%; transition: transform 0.65s cubic-bezier(0.3, 0.4, 0.1, 1); transform: {{ dashX }};">
-                  <img width="1400" height="785" loading="lazy" decoding="async" src="./assets/img/supplier-compliance-dashboard-power-bi.webp" alt="Supplier Compliance Dashboard — Power BI" style="width: 100%; height: 100%; flex: none; object-fit: contain; background: #fff;">
-                  <img width="1400" height="779" loading="lazy" decoding="async" src="./assets/img/part-packaging-information-dashboard-power-bi.webp" alt="Part Packaging Information Dashboard — Power BI" style="width: 100%; height: 100%; flex: none; object-fit: contain; background: #fff;">
-                </div>
-                <button sc-camel-on-click="{{ dashPrev }}" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(42,36,28,0.75); color: #F7F2E9; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;">←</button>
-                <button sc-camel-on-click="{{ dashNext }}" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(42,36,28,0.75); color: #F7F2E9; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;">→</button>
-                <div style="position: absolute; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px;">
-                  <sc-for list="{{ dashDots }}" as="d" hint-placeholder-count="2">
-                    <button sc-camel-on-click="{{ d.go }}" style="width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(42,36,28,0.4); padding: 0; cursor: pointer; background: {{ d.bg }};"></button>
-                  </sc-for>
-                </div>
-              </div>
-              <div>
-                <p style="font-size: 16px; line-height: 1.7; color: #5C5346; margin: 0;">Five spreadsheets, five versions of the truth. I replaced manual compliance tracking with Power BI dashboards for supplier compliance and part-packaging data, so quality, receiving and materials now argue about what to do rather than about whose number is right.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══ DASH — anchor id kept as #proj-dot so links don't break ══ -->
-    <div id="proj-dot" data-reveal="" style="border-top: 1px solid rgba(42,36,28,0.14); scroll-margin-top: 90px;">
-      <div sc-camel-on-click="{{ togDot }}" style="display: flex; align-items: center; gap: 22px; padding: 20px 10px; cursor: pointer; border-radius: 12px; transition: background 0.3s;" style-hover="background: rgba(255,253,248,0.9)">
-        <img width="128" height="128" loading="lazy" decoding="async" src="./assets/img/dash-smart-shelf-device-with-companion-dashboard-app-thumb.webp" alt="DASH smart-shelf prototype" style="width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: none;">
-        <div style="flex: 1;">
-          <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A7E6C; margin-bottom: 4px;">IoTmatic Hub · Founder · 2019—2022</div>
-          <div style="font-family: 'Newsreader', serif; font-size: 28px;">DASH, the shelf that weighs itself</div>
-        </div>
-        <span style="font-size: 22px; color: #8A7E6C; transition: transform 0.4s; transform: {{ dotChev }};">⌄</span>
-      </div>
-      <div style="display: grid; grid-template-rows: {{ dotRows }}; transition: grid-template-rows 0.65s cubic-bezier(0.3, 0.4, 0.1, 1);">
-        <div style="overflow: hidden; min-height: 0;">
-          <div style="opacity: {{ dotOp }}; transition: opacity 0.5s 0.12s; padding: 8px 10px 38px;">
-            <div style="display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; align-items: center;">
-              <div>
-                <p style="font-size: 16px; line-height: 1.7; color: #5C5346; margin: 0 0 16px;">My startup&#x27;s smart-shelf device read real-time inventory from load cells under the products, replacing field-rep visits for clients like ITC across remote retail locations. Three years of hardware, enterprise sales and everything in between &mdash; and where I first learned that inventory data is only worth what the physical shelf agrees with.</p>
-                <a href="https://youtu.be/tii4qitD3UE" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Space Mono', monospace; font-size: 14px; color: var(--accent);"><span style="width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #F7F2E9; display: inline-flex; align-items: center; justify-content: center; font-size: 14px;">▶</span> Watch the demo</a>
-              </div>
-              <img width="1400" height="788" loading="lazy" decoding="async" src="./assets/img/dash-smart-shelf-device-with-companion-dashboard-app.webp" alt="DASH smart-shelf device with companion dashboard app" style="width: 100%; height: 340px; object-fit: cover; border-radius: 14px; display: block;">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══ TNG ══ -->
-    <div id="proj-tng" data-reveal="" style="border-top: 1px solid rgba(42,36,28,0.14); scroll-margin-top: 90px;">
-      <div sc-camel-on-click="{{ togTng }}" style="display: flex; align-items: center; gap: 22px; padding: 20px 10px; cursor: pointer; border-radius: 12px; transition: background 0.3s;" style-hover="background: rgba(255,253,248,0.9)">
-        <img width="128" height="128" loading="lazy" decoding="async" src="./assets/img/tng-team-with-prototype-thumb.webp" alt="TnG prototype with team" style="width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: none;">
-        <div style="flex: 1;">
-          <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A7E6C; margin-bottom: 4px;">Sherman Center venture co-op · SolidWorks + ANSYS · 2022</div>
-          <div style="font-family: 'Newsreader', serif; font-size: 28px;">TnG — hot coffee at the summit</div>
-        </div>
-        <span style="font-size: 22px; color: #8A7E6C; transition: transform 0.4s; transform: {{ tngChev }};">⌄</span>
-      </div>
-      <div style="display: grid; grid-template-rows: {{ tngRows }}; transition: grid-template-rows 0.65s cubic-bezier(0.3, 0.4, 0.1, 1);">
-        <div style="overflow: hidden; min-height: 0;">
-          <div style="opacity: {{ tngOp }}; transition: opacity 0.5s 0.12s; padding: 8px 10px 38px;">
-            <div style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 44px; align-items: center;">
-              <div>
-                <p style="font-size: 16px; line-height: 1.7; color: #5C5346; margin: 0;">A bottle for hikers that heats or cools its contents with a Peltier element and an onboard battery. On a venture co-op with Northeastern&#x27;s Sherman Center, I designed the concepts in SolidWorks, validated them with thermal and CFD analysis, and ran five sprints of prototyping to a 10 degrees Celsius drop on the first proof of concept.</p>
-              </div>
-              <div style="position: relative; height: 400px; border-radius: 14px; overflow: hidden;">
-                <div style="display: flex; height: 100%; transition: transform 0.65s cubic-bezier(0.3, 0.4, 0.1, 1); transform: {{ tngX }};">
-                  <img width="1400" height="1050" loading="lazy" decoding="async" src="./assets/img/tng-team-with-prototype.webp" alt="TnG team with prototype" style="width: 100%; height: 100%; flex: none; object-fit: cover;">
-                  <img width="1400" height="1050" loading="lazy" decoding="async" src="./assets/img/peltier-test-bench.webp" alt="Peltier test bench" style="width: 100%; height: 100%; flex: none; object-fit: cover;">
-                  <img width="1400" height="1867" loading="lazy" decoding="async" src="./assets/img/peltier-module-on-bottle-prototype.webp" alt="Peltier module on bottle prototype" style="width: 100%; height: 100%; flex: none; object-fit: cover;">
-                  <img width="1400" height="1050" loading="lazy" decoding="async" src="./assets/img/water-bath-thermal-experiment.webp" alt="Water-bath thermal experiment" style="width: 100%; height: 100%; flex: none; object-fit: cover;">
-                  <img width="1400" height="1050" loading="lazy" decoding="async" src="./assets/img/cfd-analysis-in-the-lab.webp" alt="CFD analysis in the lab" style="width: 100%; height: 100%; flex: none; object-fit: cover;">
-                </div>
-                <button sc-camel-on-click="{{ tngPrev }}" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(247,242,233,0.92); color: #2A241C; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;">←</button>
-                <button sc-camel-on-click="{{ tngNext }}" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(247,242,233,0.92); color: #2A241C; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;">→</button>
-                <div style="position: absolute; bottom: 16px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px;">
-                  <sc-for list="{{ tngDots }}" as="d" hint-placeholder-count="5">
-                    <button sc-camel-on-click="{{ d.go }}" style="width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; cursor: pointer; background: {{ d.bg }};"></button>
-                  </sc-for>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══ SPICEMATE ══ -->
-    <div id="proj-spice" data-reveal="" style="border-top: 1px solid rgba(42,36,28,0.14); border-bottom: 1px solid rgba(42,36,28,0.14); margin-bottom: 60px; scroll-margin-top: 90px;">
-      <div sc-camel-on-click="{{ togSpice }}" style="display: flex; align-items: center; gap: 22px; padding: 20px 10px; cursor: pointer; border-radius: 12px; transition: background 0.3s;" style-hover="background: rgba(255,253,248,0.9)">
-        <img width="128" height="128" loading="lazy" decoding="async" src="./assets/img/spicemate-loaded-rack-prototype-thumb.webp" alt="SpiceMate loaded rack prototype" style="width: 64px; height: 64px; border-radius: 14px; object-fit: cover; flex: none;">
-        <div style="flex: 1;">
-          <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A7E6C; margin-bottom: 4px;">Northeastern · RFID + load cells · 2023</div>
-          <div style="font-family: 'Newsreader', serif; font-size: 28px;">SpiceMate — a pantry that keeps count</div>
-        </div>
-        <span style="font-size: 22px; color: #8A7E6C; transition: transform 0.4s; transform: {{ spiceChev }};">⌄</span>
-      </div>
-      <div style="display: grid; grid-template-rows: {{ spiceRows }}; transition: grid-template-rows 0.65s cubic-bezier(0.3, 0.4, 0.1, 1);">
-        <div style="overflow: hidden; min-height: 0;">
-          <div style="opacity: {{ spiceOp }}; transition: opacity 0.5s 0.12s; padding: 8px 10px 38px;">
-            <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 44px; align-items: center;">
-              <div style="position: relative; height: 400px; border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid rgba(42,36,28,0.12);">
-                <div style="display: flex; height: 100%; transition: transform 0.65s cubic-bezier(0.3, 0.4, 0.1, 1); transform: {{ spiceX }};">
-                  <img width="1400" height="1210" loading="lazy" decoding="async" src="./assets/img/spicemate-loaded-rack-prototype.webp" alt="SpiceMate loaded rack prototype" style="width: 100%; height: 100%; flex: none; object-fit: cover;">
-                  <img width="1274" height="712" loading="lazy" decoding="async" src="./assets/img/hex-grid-cad-renders.webp" alt="Hex-grid CAD renders" style="width: 100%; height: 100%; flex: none; object-fit: contain; background: #fff;">
-                  <img width="1152" height="2048" loading="lazy" decoding="async" src="./assets/img/3d-printed-hex-container-prototype.webp" alt="3D-printed hex container prototype" style="width: 100%; height: 100%; flex: none; object-fit: cover;">
-                  <img width="1400" height="784" loading="lazy" decoding="async" src="./assets/img/smart-rack-system-board.webp" alt="Smart rack system board" style="width: 100%; height: 100%; flex: none; object-fit: contain; background: #fff;">
-                  <img width="901" height="573" loading="lazy" decoding="async" src="./assets/img/early-concept-sketches.webp" alt="Early concept sketches" style="width: 100%; height: 100%; flex: none; object-fit: cover;">
-                </div>
-                <button sc-camel-on-click="{{ spicePrev }}" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(42,36,28,0.75); color: #F7F2E9; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;">←</button>
-                <button sc-camel-on-click="{{ spiceNext }}" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(42,36,28,0.75); color: #F7F2E9; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;">→</button>
-                <div style="position: absolute; bottom: 16px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px;">
-                  <sc-for list="{{ spiceDots }}" as="d" hint-placeholder-count="5">
-                    <button sc-camel-on-click="{{ d.go }}" style="width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(42,36,28,0.4); padding: 0; cursor: pointer; background: {{ d.bg }};"></button>
-                  </sc-for>
-                </div>
-              </div>
-              <div>
-                <p style="font-size: 16px; line-height: 1.7; color: #5C5346; margin: 0;">A smart spice-storage system: modular hex-grid containers that sense their own contents with load cells and RFID, track freshness, and reorder when supply runs low. From hand sketches and brand identity through CAD to a working prototype.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SKILLS -->
-  <div id="skills" data-screen-label="Skills" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 76px; scroll-margin-top: 80px;">
-    <div data-reveal="" style="font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;">Core skills</div>
-    <h2 data-reveal="" style="font-family: 'Newsreader', serif; font-weight: 400; font-size: 44px; margin: 0 0 30px;">What I bring to the table</h2>
-    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
-      <div data-reveal="" style="background: #EFE7D8; border-radius: 14px; padding: 28px 30px;">
-        <div style="font-family: 'Newsreader', serif; font-size: 23px; margin-bottom: 6px;">Packaging &amp; product protection</div>
-        <p style="font-size: 14px; line-height: 1.6; color: #6A6052; margin: 0 0 16px;">Making sure the part arrives as designed.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Supplier packaging</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Labeling</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Transport durability</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Receiving readiness</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Packaging standards</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Prototype builds</span>
-        </div>
-      </div>
-      <div data-reveal="" style="background: #EFE7D8; border-radius: 14px; padding: 28px 30px;">
-        <div style="font-family: 'Newsreader', serif; font-size: 23px; margin-bottom: 6px;">CAD, analysis &amp; documentation</div>
-        <p style="font-size: 14px; line-height: 1.6; color: #6A6052; margin: 0 0 16px;">From concept geometry to build-ready drawings.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">SolidWorks</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">AutoCAD</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">ANSYS / CFD</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">SimScale</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">DFA / DFM</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">2D/3D documentation</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Material selection</span>
-        </div>
-      </div>
-      <div data-reveal="" style="background: #EFE7D8; border-radius: 14px; padding: 28px 30px;">
-        <div style="font-family: 'Newsreader', serif; font-size: 23px; margin-bottom: 6px;">Manufacturing &amp; quality</div>
-        <p style="font-size: 14px; line-height: 1.6; color: #6A6052; margin: 0 0 16px;">Finding the root cause, then making it stick.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Root-cause analysis</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">CAPA</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">FMEA / DFMEA</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">DMAIC</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">CMM inspection</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Audit readiness</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Lean Six Sigma</span>
-        </div>
-      </div>
-      <div data-reveal="" style="background: #EFE7D8; border-radius: 14px; padding: 28px 30px;">
-        <div style="font-family: 'Newsreader', serif; font-size: 23px; margin-bottom: 6px;">Operations &amp; data</div>
-        <p style="font-size: 14px; line-height: 1.6; color: #6A6052; margin: 0 0 16px;">Turning messy operational data into decisions.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">ASN / EDI resolution</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Supplier compliance</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Material flow</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Python</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Power BI</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Excel</span>
-          <span style="font-size: 13px; font-weight: 600; background: #FFFDF8; border: 1px solid rgba(42,36,28,0.14); border-radius: 16px; padding: 6px 13px;">Process mapping</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTACT -->
-  <div id="contact" data-screen-label="Contact" style="background: #2A241C; color: #F7F2E9; scroll-margin-top: 80px;">
-    <div style="max-width: 1240px; margin: 0 auto; padding: 64px 32px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 28px; position: relative">
-      
-      <div>
-        <div style="font-family: 'Space Mono', monospace; font-size: 26px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px">Say hello</div><a href="mailto:neel8636@gmail.com" style="font-family: 'Newsreader', serif; font-size: 42px; display: block;">neel8636@gmail.com</a>
-        
-      </div><div style="text-align: right; font-size: 15px; color: #B5A995; line-height: 1.9; width: 218px; height: 90px">
-        <a href="https://www.linkedin.com/in/neel-arvind-desai/" target="_blank" style="display: block; color: #F7F2E9;">LinkedIn ↗</a>
-        <a href="assets/Neel-Desai-Resume.pdf" target="_blank" rel="noopener" style="display: block; color: #F7F2E9;">Résumé (PDF) ↓</a>
-        Macungie, PA · +1 (781) 824-1614
-      </div>
-    </div>
-  </div>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script="" data-props="{
-  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#C2683F&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;#C2683F&quot;, &quot;#4E6B4A&quot;, &quot;#2E547A&quot;, &quot;#8A5A83&quot;] },
-  &quot;autoAdvance&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; }
-}">
-class Component extends DCLogic {
-  state = { tng: 0, spice: 0, dash: 0, open: 'asn', hover: null, eras: { volvo: true, northeastern: false, iotmatic: false, srm: false } };
-  LEN = { tng: 5, spice: 5, dash: 2 };
-  KEYS = ['asn', 'vision', 'dash', 'dot', 'tng', 'spice'];
-  ERAS = ['volvo', 'northeastern', 'iotmatic', 'srm'];
-  STOPS = ['mack', 'robo', 'grad', 'iot'];
-
-  componentDidMount() {
-    this.startTimer();
-  }
-
-  componentWillUnmount() {
-    if (this.timer) clearInterval(this.timer);
-  }
-
-  startTimer() {
-    if (this.timer) clearInterval(this.timer);
-    const auto = this.props.autoAdvance ?? true;
-    if (!auto) return;
-    this.timer = setInterval(() => {
-      this.setState(s => ({
-        tng: (s.tng + 1) % this.LEN.tng,
-        spice: (s.spice + 1) % this.LEN.spice,
-        dash: (s.dash + 1) % this.LEN.dash
-      }));
-    }, 5500);
-  }
-
-  go(key, i) {
-    const n = this.LEN[key];
-    this.setState({ [key]: ((i % n) + n) % n });
-    this.startTimer(); // reset the auto-advance clock after manual nav
-  }
-
-  toggle(key) {
-    this.setState(s => ({ open: s.open === key ? null : key }));
-  }
-
-  toggleEra(key) {
-    this.setState(s => ({ eras: { ...s.eras, [key]: !s.eras[key] } }));
-  }
-
-  toggleEra(key) {
-    this.setState(s => ({ eras: { ...s.eras, [key]: !s.eras[key] } }));
-  }
-
-  scrollToId(id, delay) {
-    setTimeout(() => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY - 84;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    }, delay || 0);
-  }
-
-  renderVals() {
-    const { tng, spice, dash, open, hover } = this.state;
-    const accent = this.props.accent ?? '#C2683F';
-    if (typeof document !== 'undefined') {
-      document.body.style.setProperty('--accent', accent);
-    }
-    const dots = (key, cur) => Array.from({ length: this.LEN[key] }, (_, i) => ({
-      go: () => this.go(key, i),
-      bg: i === cur ? accent : 'rgba(255,255,255,0.75)'
-    }));
-    const vals = {
-      tngX: 'translateX(-' + (tng * 100) + '%)',
-      spiceX: 'translateX(-' + (spice * 100) + '%)',
-      dashX: 'translateX(-' + (dash * 100) + '%)',
-      tngPrev: () => this.go('tng', tng - 1),
-      tngNext: () => this.go('tng', tng + 1),
-      spicePrev: () => this.go('spice', spice - 1),
-      spiceNext: () => this.go('spice', spice + 1),
-      dashPrev: () => this.go('dash', dash - 1),
-      dashNext: () => this.go('dash', dash + 1),
-      tngDots: dots('tng', tng),
-      spiceDots: dots('spice', spice),
-      dashDots: dots('dash', dash)
-    };
-    for (const key of this.KEYS) {
-      const cap = key.charAt(0).toUpperCase() + key.slice(1);
-      const isOpen = open === key;
-      vals[key + 'Rows'] = isOpen ? '1fr' : '0fr';
-      vals[key + 'Op'] = isOpen ? 1 : 0;
-      vals[key + 'Chev'] = isOpen ? 'rotate(180deg)' : 'none';
-      vals['tog' + cap] = () => this.toggle(key);
-      vals['open' + cap] = () => { this.setState({ open: key }); this.scrollToId('proj-' + key, 700); };
-    }
-    for (const stop of this.STOPS) {
-      const cap = stop.charAt(0).toUpperCase() + stop.slice(1);
-      vals[stop + 'Chips'] = hover === stop ? '1fr' : '0fr';
-      vals['in' + cap] = () => this.setState({ hover: stop });
-      vals['out' + cap] = () => this.setState(s => (s.hover === stop ? { hover: null } : null));
-    }
-    for (const sec of ['top', 'education', 'path', 'work', 'skills', 'contact']) {
-      const cap = sec.charAt(0).toUpperCase() + sec.slice(1);
-      vals['nav' + cap] = () => this.scrollToId(sec, 0);
-    }
-    for (const era of this.ERAS) {
-      const cap = era.charAt(0).toUpperCase() + era.slice(1);
-      const isOpen = !!(this.state.eras && this.state.eras[era]);
-      vals['era' + cap + 'Rows'] = isOpen ? '1fr' : '0fr';
-      vals['era' + cap + 'Op']   = isOpen ? 1 : 0;
-      vals['era' + cap + 'Chev'] = isOpen ? 'rotate(180deg)' : 'none';
-      vals['era' + cap + 'Open'] = isOpen ? 'true' : 'false';
-      vals['togEra' + cap]       = () => this.toggleEra(era);
-    }
-    return vals;
-  }
-}
-</script>
-
-
-</body></html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="kit.js"></script>
+<script src="objects.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
